@@ -45,6 +45,8 @@
 \usepackage{xcolor}
 \usepackage{url}
 \usepackage{csquotes}
+\usepackage{listings}
+\usepackage{appendixnumberbeamer}  % correct X/N in footer; excludes appendix frames
 
 % --- Color Definitions ---
 \definecolor{tlsblue}{RGB}{0, 70, 127}
@@ -79,7 +81,7 @@
 \section{Introduction \& Motivation}
 % ============================================================
 
-\begin{frame}{The Threat Intelligence Ecosystem}
+\begin{frame}[shrink=3]{The Threat Intelligence Ecosystem}
   \begin{columns}
     \column{0.55\textwidth}
       \textbf{Public threat intelligence feeds} are real-time lists of malicious indicators:
@@ -133,25 +135,24 @@
 \begin{frame}{TLScope: Our Ground Truth}
   \begin{columns}
     \column{0.55\textwidth}
-      \textbf{TLScope} (WWW 2024, Theofanous et al.)\\[0.5em]
-      Active TLS fingerprinting system that identifies malicious servers via machine learning
-      \textbf{without decrypting payload content}.
+      \textbf{TLScope} (WWW 2024, Theofanous et al.)\\[0.2em]
+      {\small Active TLS fingerprinting — identifies malicious servers via ML
+      \textbf{without decrypting payload}.}
 
-      \vspace{0.5em}
+      \smallskip
       \textbf{How it works:}
-      \begin{enumerate}
-        \small
-        \item Initiates TLS handshakes with internet-wide servers
-        \item Sends crafted \texttt{ClientHello} messages forcing cipher suite selection
-        \item Extracts certificate, version, and negotiation features
-        \item ML classifier labels server as malicious / benign
+      \begin{enumerate}\small\setlength\itemsep{0pt}
+        \item Initiates TLS handshakes internet-wide
+        \item Crafted \texttt{ClientHello}s force cipher selection
+        \item Extracts certificate + negotiation features
+        \item ML classifier: malicious / benign
       \end{enumerate}
 
-      \vspace{0.5em}
+      \smallskip
       \textbf{Performance:}
-      \begin{itemize}
-        \item Malicious detection: 91\% precision, 95\% recall
-        \item Botnet family ID: 99\% precision, 99\% recall
+      \begin{itemize}\small\setlength\itemsep{0pt}
+        \item Detection: 91\% precision, 95\% recall
+        \item Botnet ID: 99\% precision, 99\% recall
       \end{itemize}
 
     \column{0.40\textwidth}
@@ -170,26 +171,26 @@
 
 \begin{frame}{Indicator Lifecycle}
   \begin{center}
-  \begin{tikzpicture}[font=\small, node distance=0.8cm]
-    \node[draw, fill=expred!20, rounded corners, minimum width=2.8cm, minimum height=0.9cm]
+  \begin{tikzpicture}[font=\small, node distance=0.6cm]
+    \node[draw, fill=expred!20, rounded corners, minimum width=2.8cm, minimum height=0.8cm]
       (pre) {Pre-detection};
-    \node[draw, fill=detgreen!20, rounded corners, minimum width=2.8cm, minimum height=0.9cm, right=1.2cm of pre]
+    \node[draw, fill=detgreen!20, rounded corners, minimum width=2.8cm, minimum height=0.8cm, right=1.2cm of pre]
       (active) {Active detection};
-    \node[draw, fill=gray!20, rounded corners, minimum width=2.8cm, minimum height=0.9cm, right=1.2cm of active]
+    \node[draw, fill=gray!20, rounded corners, minimum width=2.8cm, minimum height=0.8cm, right=1.2cm of active]
       (expired) {Expired};
 
     \draw[->, thick] (pre) -- node[above, font=\tiny]{Detection lag} (active);
     \draw[->, thick] (active) -- node[above, font=\tiny]{Lifetime} (expired);
 
-    \node[below=0.4cm of pre, font=\tiny, text width=2.8cm, align=center]
-      {TLScope identifies threat.\\Provider has not flagged it yet.};
-    \node[below=0.4cm of active, font=\tiny, text width=2.8cm, align=center]
-      {IP flagged in provider feed.\\Measured every 3 days.};
-    \node[below=0.4cm of expired, font=\tiny, text width=2.8cm, align=center]
+    \node[below=0.35cm of pre, font=\tiny, text width=2.8cm, align=center]
+      {TLScope identifies threat.\\Provider not yet flagged.};
+    \node[below=0.35cm of active, font=\tiny, text width=2.8cm, align=center]
+      {IP flagged in feed.\\Checked every 3 days.};
+    \node[below=0.35cm of expired, font=\tiny, text width=2.8cm, align=center]
       {2 consecutive\\non-detections.};
   \end{tikzpicture}
   \end{center}
-  \vspace{0.5em}
+  \smallskip
   \textbf{NetScan measures both transitions:} entry lag and persistence before expiry.
 \end{frame}
 
@@ -198,31 +199,33 @@
 % ============================================================
 
 \begin{frame}{Data Collection Pipeline}
-  \begin{enumerate}
-    \item \textbf{Input:} TLScope-classified malicious IPs ($\sim$2,400 per wave group)
-    \item \textbf{Frequency:} Queries every 3 days over 1--2 months
-    \item \textbf{Providers queried:} 6 providers per IP per run
-    \item \textbf{Rate limiting:} 32 s between VirusTotal queries; quota monitoring
-    \item \textbf{Output:} Timestamped CSV with per-provider votes and raw responses
-  \end{enumerate}
+  \begin{columns}[T]
+    \column{0.38\textwidth}
+      \textbf{Setup}
+      \begin{itemize}\setlength\itemsep{0.25em}
+        \item Input: $\sim$2,400 TLScope-classified IPs per wave
+        \item Frequency: every \textbf{3 days} over 1--2 months
+        \item 6 providers per IP per run
+        \item 32 s wait between VirusTotal calls
+        \item Output: timestamped CSV per run
+      \end{itemize}
+    \column{0.60\textwidth}
+      \textbf{Provider query summary}
+      \vspace{0.3em}
 
-  \vspace{0.8em}
-  \begin{table}
-    \centering
-    \small
-    \begin{tabular}{lll}
-      \toprule
-      \textbf{Provider} & \textbf{Query Type} & \textbf{Classification} \\
-      \midrule
-      VirusTotal   & API (rescan + poll)  & malicious + suspicious votes \\
-      AbuseIPDB    & API (GET check)      & confidence score $>$ 25 \\
-      Censys       & API (host record)    & \texttt{c2} label present \\
-      ThreatFox    & API (IOC search)     & query\_status $\neq$ no\_result \\
-      Cinsscore    & Local list lookup    & IP in CINS Army List \\
-      OpenPhish    & DNS resolve + list   & IP in resolved feed \\
-      \bottomrule
-    \end{tabular}
-  \end{table}
+      \begin{tabular}{@{}p{2cm}p{2.2cm}p{3.2cm}@{}}
+        \toprule
+        \textbf{Provider} & \textbf{Query} & \textbf{Classification} \\
+        \midrule
+        VirusTotal  & API rescan      & malicious + suspicious \\
+        AbuseIPDB   & API GET check   & confidence $>$ 25 \\
+        Censys      & API host record & \texttt{c2} label present \\
+        ThreatFox   & API IOC search  & status $\neq$ no\_result \\
+        Cinsscore   & Local list      & IP in CINS list \\
+        OpenPhish   & DNS + list      & IP in resolved feed \\
+        \bottomrule
+      \end{tabular}
+  \end{columns}
 \end{frame}
 
 \begin{frame}{Analysis Metrics}
@@ -262,66 +265,67 @@
 
 \begin{frame}{Related Work Overview}
   \begin{center}
-  \begin{tabular}{lll}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lll@{}}
     \toprule
-    \textbf{Paper} & \textbf{Venue} & \textbf{Relevance} \\
+    \textbf{Paper} & \textbf{Venue} & \textbf{Relevance to thesis} \\
     \midrule
-    TLScope & WWW 2024 & Ground truth source \\
-    NOTOS & USENIX Sec 2010 & IP/domain reputation \\
-    EXPOSURE & NDSS 2011 & Passive DNS, indicator lifetime \\
-    MANTIS & S\&P 2025 & Early detection vs.\ persistence \\
-    RAPIER & NDSS 2024 & Label noise in TI feeds \\
-    Density Boosts & NDSS 2025 & Sparsity and coverage gaps \\
-    Concept Drift & NDSS 2025 & Temporal classification churn \\
-    6Sense & USENIX Sec 2024 & IPv6 scanning (future work) \\
-    BEAM & USENIX Sec 2024 & Temporal role consistency \\
-    CalcuLatency & USENIX Sec 2024 & Infrastructure clustering \\
-    Stale Glue & USENIX Sec 2024 & OpenPhish data quality \\
-    ResolverFuzz & USENIX Sec 2024 & Provider DNS reliability \\
+    TLScope        & WWW 2024          & Ground truth source \\
+    NOTOS          & USENIX Sec '10    & IP/domain reputation design \\
+    EXPOSURE       & NDSS 2011         & Passive DNS; 1.2-day lifespan \\
+    MANTIS         & S\&P 2025         & Early detection vs.\ persistence \\
+    RAPIER         & NDSS 2024         & Label noise in TI feeds \\
+    Density Boosts & NDSS 2025         & Sparsity explains coverage gaps \\
+    Concept Drift  & NDSS 2025         & Temporal classification churn \\
+    6Sense         & USENIX Sec '24    & IPv6 scanning (future work) \\
+    BEAM           & USENIX Sec '24    & Threat role consistency model \\
+    CalcuLatency   & USENIX Sec '24    & Infrastructure clustering \\
+    Stale Glue     & USENIX Sec '24    & OpenPhish IP attribution noise \\
+    ResolverFuzz   & USENIX Sec '24    & Provider DNS resolver reliability \\
     \bottomrule
   \end{tabular}
   \end{center}
 \end{frame}
 
-\begin{frame}{TLScope: The Upstream Work}
+\begin{frame}[shrink=4]{TLScope: The Upstream Work}
   \begin{columns}
     \column{0.55\textwidth}
       \textbf{Theofanous et al., WWW 2024}\\
-      \emph{Fingerprinting the Shadows: Unmasking Malicious Servers with
-      Machine Learning-Powered TLS Analysis}
+      {\small\emph{Fingerprinting the Shadows: Unmasking Malicious Servers with
+      Machine Learning-Powered TLS Analysis}}
 
-      \vspace{0.5em}
-      \begin{itemize}
-        \item \textbf{Problem:} 85\%+ of malware uses encrypted TLS --- payload inspection fails
-        \item \textbf{Method:} Active probing with crafted \texttt{ClientHello}s; full ML pipeline
-          on response vectors
-        \item \textbf{Output:} Groups of $\sim$2,400 malicious IPs per scan batch
+      \smallskip
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{Problem:} 85\%+ of malware uses TLS --- payload inspection fails
+        \item \textbf{Method:} Crafted \texttt{ClientHello}s; full ML on response vectors
+        \item \textbf{Output:} $\sim$2,400 malicious IPs per scan batch
       \end{itemize}
 
-      \vspace{0.5em}
+      \smallskip
       \textbf{Relationship to this thesis:}\\
       TLScope = \textcolor{tlsblue}{\textbf{what}} a server is\\
-      This thesis = \textcolor{feedorange}{\textbf{how feeds respond}} to what TLScope finds
+      This thesis = \textcolor{feedorange}{\textbf{how feeds respond}} to TLScope finds
 
     \column{0.40\textwidth}
       \begin{block}{Complementary dimensions}
         \small
-        \begin{tabular}{ll}
+        \begin{tabular}{@{}p{3cm}p{1.8cm}@{}}
           \toprule
-          \textbf{Question} & \textbf{Answered by} \\
+          \textbf{Question} & \textbf{By} \\
           \midrule
-          Is the TLS malicious? & TLScope \\
+          TLS malicious? & TLScope \\
           Botnet family? & TLScope \\
-          Detection lag? & This thesis \\
-          Lifetime? & This thesis \\
-          Agreement? & This thesis \\
+          Detection lag? & Thesis \\
+          Lifetime? & Thesis \\
+          Agreement? & Thesis \\
           \bottomrule
         \end{tabular}
       \end{block}
   \end{columns}
 \end{frame}
 
-\begin{frame}{IP/Domain Reputation: NOTOS \& EXPOSURE}
+\begin{frame}[shrink=4]{IP/Domain Reputation: NOTOS \& EXPOSURE}
   \begin{columns}
     \column{0.48\textwidth}
       \textbf{NOTOS} (USENIX Sec 2010)\\
@@ -356,19 +360,16 @@
 \end{frame}
 
 \begin{frame}{MANTIS: Early Detection vs.\ Persistence}
-  \textbf{Deniz et al., S\&P 2025}\\
-  \emph{MANTIS: Detection of Zero-Day Malicious Domains Leveraging Low Reputed Hosting Infrastructure}
+  \textbf{Deniz et al., S\&P 2025} — {\small\emph{Zero-Day Malicious Domains via Low-Reputed Hosting Infrastructure}}
 
-  \vspace{0.5em}
+  \smallskip
   \begin{columns}
     \column{0.55\textwidth}
-      \begin{itemize}
-        \item Content-agnostic: uses infrastructure reuse patterns
-        \item Heterogeneous graph: domains $\leftrightarrow$ IPs $\leftrightarrow$ ASNs
-          $\leftrightarrow$ registrars
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Content-agnostic: infrastructure reuse patterns
+        \item Graph: domains $\leftrightarrow$ IPs $\leftrightarrow$ ASNs $\leftrightarrow$ registrars
         \item 99.7\% precision, 86.9\% recall
-        \item Detects $\sim$19,000 new domains/day ---
-          \textbf{5$\times$ more than VirusTotal}
+        \item $\sim$19,000 new domains/day --- \textbf{5$\times$ VirusTotal}
         \item Detects \textbf{days--weeks before blocklists}
       \end{itemize}
 
@@ -390,7 +391,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Label Noise and Sparsity in TI Feeds}
+\begin{frame}[shrink=3]{Label Noise and Sparsity in TI Feeds}
   \begin{columns}
     \column{0.48\textwidth}
       \textbf{RAPIER} (NDSS 2024)\\
@@ -423,60 +424,57 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Concept Drift and Temporal Tracking}
-  \textbf{Li et al., NDSS 2025}\\
-  \emph{Revisiting Concept Drift in Windows Malware Detection}
+\begin{frame}[shrink=8]{Concept Drift and Temporal Tracking}
+  \textbf{Li et al., NDSS 2025} — \emph{Revisiting Concept Drift in Windows Malware Detection}
 
   \begin{columns}
     \column{0.55\textwidth}
-      \begin{itemize}
+      \begin{itemize}\setlength\itemsep{2pt}
         \item GNN on control flow graphs + adversarial domain adaptation
-        \item Learns \textbf{drift-invariant} features; effective with 10 labeled post-drift samples
-        \item Evaluated on BODMAS (Windows PE, 2019--2020) and VirusSign daily feed
+        \item Learns \textbf{drift-invariant} features; works with 10 labeled post-drift samples
+        \item Evaluated on BODMAS and VirusSign daily feed
       \end{itemize}
 
-      \vspace{0.5em}
+      \smallskip
       \textbf{Direct parallel to this thesis:}
-      \begin{itemize}
+      \begin{itemize}\setlength\itemsep{2pt}
         \item Thesis observes concept drift \emph{empirically} via temporal tracking
-        \item IP disappears from a feed $\not\Rightarrow$ threat ended; may be provider model drift
-        \item Stable features (persistent botnet infra) vs.\ transient features (cipher rotation)
+        \item IP gone from feed $\not\Rightarrow$ threat ended; may be provider model drift
+        \item Stable (persistent infra) vs.\ transient features (cipher rotation)
       \end{itemize}
 
     \column{0.40\textwidth}
       \begin{alertblock}{Drift vs.\ Expiry}
-        An indicator expiry event could mean:
-        \begin{enumerate}
-          \item Threat ended (infrastructure down)
-          \item Provider retention policy
-          \item \textbf{Provider model drift}\\
-                (classification changed)
+        \small Expiry could mean:
+        \begin{enumerate}\setlength\itemsep{1pt}\small
+          \item Threat ended
+          \item Retention policy
+          \item \textbf{Provider model drift}
         \end{enumerate}
-        The thesis can distinguish 1 and 2; drift (3) requires cross-wave comparison.
+        \smallskip
+        {\footnotesize Thesis distinguishes 1 \& 2; drift (3) needs cross-wave comparison.}
       \end{alertblock}
   \end{columns}
 \end{frame}
 
 \begin{frame}{Internet Scanning: 6Sense}
-  \textbf{Williams et al., USENIX Sec 2024}\\
-  \emph{6Sense: Internet-Wide IPv6 Scanning and its Security Applications}
+  \textbf{Williams et al., USENIX Sec 2024} — \emph{6Sense: Internet-Wide IPv6 Scanning}
 
   \begin{columns}
     \column{0.55\textwidth}
-      \begin{itemize}
-        \item Reinforcement learning to make IPv6 scanning tractable
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Reinforcement learning makes IPv6 scanning tractable
         \item $3.6\times$ more hosts than prior generative approaches
-        \item Security applications: TLS certificate analysis, CVE correlation
+        \item Applications: TLS certificate analysis, CVE correlation
       \end{itemize}
 
-      \vspace{0.5em}
-      \textbf{Relationship:} 6Sense is a \emph{sibling project} to TLScope --- both perform
-      active internet-wide scanning, IPv6 vs.\ IPv4.
+      \smallskip
+      \textbf{Sibling to TLScope:} both perform internet-wide active scanning,
+      IPv6 vs.\ IPv4.
 
-      \vspace{0.5em}
-      \textbf{Future direction:}\\
-      As IPv6 malicious infrastructure grows, public feed coverage gaps are expected to be
-      \emph{even larger} than for IPv4 --- motivating an IPv6 extension of this thesis.
+      \smallskip
+      \textbf{Future direction:} IPv6 malicious infrastructure is expected to have
+      \emph{even larger} feed coverage gaps --- motivating an IPv6 extension.
 
     \column{0.40\textwidth}
       \begin{block}{IPv4 $\to$ IPv6 extension}
@@ -491,40 +489,39 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{BGP Role Consistency: BEAM}
-  \textbf{Chen et al., USENIX Sec 2024}\\
-  \emph{Learning with Semantics: Towards a Semantics-Aware Routing Anomaly Detection System}
+\begin{frame}[shrink=4]{BGP Role Consistency: BEAM}
+  \textbf{Chen et al., USENIX Sec 2024} — \emph{Semantics-Aware Routing Anomaly Detection}
 
   \begin{columns}
     \column{0.55\textwidth}
-      \begin{itemize}
-        \item AS-level routing role embeddings; semantics from Gao-Rexford model
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item AS-level role embeddings from Gao-Rexford BGP semantics
         \item $\leq$5 false alarms per 180M route announcements
-        \item Normal = AS maintains consistent routing role; Anomaly = unexpected role change
+        \item Normal = consistent role; Anomaly = unexpected change
       \end{itemize}
 
-      \vspace{0.5em}
+      \smallskip
       \textbf{Direct analogy to this thesis:}
 
-    \column{0.40\textwidth}
-      \begin{table}
-        \small
-        \begin{tabular}{ll}
-          \toprule
-          \textbf{BEAM} & \textbf{This thesis} \\
-          \midrule
-          Routing role / AS & Threat role / IP \\
-          Role consistency & Provider agreement \\
-          Role churn = anomaly & Unexpected reflag \\
-          \bottomrule
-        \end{tabular}
-      \end{table}
+    \column{0.42\textwidth}
+      \small
+      \begin{tabular}{@{}p{2.1cm}p{2.1cm}@{}}
+        \toprule
+        \textbf{BEAM} & \textbf{This thesis} \\
+        \midrule
+        Routing role/AS & Threat role/IP \\
+        Role consistency & Provider agreement \\
+        Role churn = anomaly & Unexpected reflag \\
+        \bottomrule
+      \end{tabular}
 
-      \vspace{0.3em}
-      \textbf{Examples:}\\
-      \textcolor{detgreen}{Normal:} IP gradually unflagged as botnet dismantled\\
-      \textcolor{expred}{Anomaly:} IP flagged only by Cinsscore\\
-      \textcolor{tlsblue}{Transition:} All feeds drop simultaneously = takedown
+      \smallskip
+      \textbf{Examples:}
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item \textcolor{detgreen}{Normal:} IP unflagged as botnet ends
+        \item \textcolor{expred}{Anomaly:} only Cinsscore flags
+        \item \textcolor{tlsblue}{Event:} all feeds drop = takedown
+      \end{itemize}
   \end{columns}
 \end{frame}
 
@@ -563,39 +560,33 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{CalcuLatency: Infrastructure Clustering}
-  \textbf{Ramesh et al., USENIX Sec 2024}\\
-  \emph{CalcuLatency: Leveraging Cross-Layer Network Latency Measurements to Detect Proxy-Enabled Abuse}
+\begin{frame}[shrink=8]{CalcuLatency: Infrastructure Clustering}
+  \textbf{Ramesh et al., USENIX Sec 2024} — {\small\emph{Cross-Layer Latency to Detect Proxy-Enabled Abuse}}
 
-  \begin{columns}
+  \begin{columns}[T]
     \column{0.55\textwidth}
-      \begin{itemize}
-        \item Detects VPN/proxy use via application-layer vs.\ network-layer RTT delta
-        \item Physics constraint: proxies cannot forge network latency
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Detects VPN/proxy via app-layer vs.\ network-layer RTT delta
+        \item Physics constraint: proxies cannot forge latency
         \item Deployed on live peer-to-peer bandwidth platform
       \end{itemize}
 
-      \vspace{0.5em}
-      \textbf{Infrastructure clustering for thesis:}
-      \begin{itemize}
-        \item IPs sharing latency fingerprints $\to$ same hosting provider
-        \item Same provider $\to$ similar detection lag expected
-        \item Synchronized feed changes $\to$ infrastructure event (takedown), not independent
-          per-IP assessments
+      \smallskip
+      \textbf{Thesis application:}
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Same latency fingerprint $\to$ same hosting provider
+        \item Same provider $\to$ similar detection lag
+        \item Sync feed changes $\to$ infra event (takedown)
       \end{itemize}
 
     \column{0.40\textwidth}
-      \begin{block}{Malicious infra latency profiles}
+      \begin{block}{Infra latency profiles}
         \small
-        \begin{tabular}{ll}
-          Low variance & Professional\\
-                       & hosting \\[0.2em]
-          High variance & Botnet\\
-                        & compromised\\
-                        & machines \\[0.2em]
-          Multi-path & Bulletproof\\
-          anomalies & hosting \\
-        \end{tabular}
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{Low var.} professional hosting
+          \item \textbf{High var.} compromised machines
+          \item \textbf{Multi-path} bulletproof hosting
+        \end{itemize}
       \end{block}
   \end{columns}
 \end{frame}
@@ -606,16 +597,16 @@
 
 \begin{frame}{Results (Preliminary / Placeholder)}
   \begin{center}
-    \large\textit{Results pending completion of data collection and analysis.}
+    \itshape Results pending completion of data collection and analysis.
   \end{center}
 
-  \vspace{1em}
+  \smallskip
   \textbf{Expected findings:}
-  \begin{itemize}
-    \item Significant coverage gap: many TLScope IPs never detected by any provider
-    \item Non-trivial detection lag: days to weeks from TLScope classification to first feed flag
-    \item Low inter-provider overlap: each provider detects a largely distinct subset
-    \item Provider-specific lifetime profiles reflecting different data sources and retention policies
+  \begin{itemize}\setlength\itemsep{3pt}
+    \item Coverage gap: many TLScope IPs never detected by any provider
+    \item Non-trivial lag: days to weeks until first feed flag
+    \item Low inter-provider overlap: distinct subsets per provider
+    \item Provider-specific lifetime profiles reflecting retention policies
   \end{itemize}
 \end{frame}
 
@@ -667,61 +658,60 @@
 %  BACKUP SLIDES
 % ============================================================
 \appendix
-\setcounter{framenumber}{0}
 
 \begin{frame}{Backup: Provider Classification Thresholds}
-  \begin{table}
-    \centering
-    \small
-    \begin{tabular}{lll}
-      \toprule
-      \textbf{Provider} & \textbf{Threshold / Rule} & \textbf{Source} \\
-      \midrule
-      VirusTotal  & malicious + suspicious votes & Multi-engine AV aggregate \\
-      AbuseIPDB   & confidence $>$ 25 $\to$ malicious & Community reports, 30-day window \\
-                  & confidence $>$ 15 $\to$ suspicious & \\
-      Censys      & \texttt{c2} label at host or service & Active internet-wide scan \\
-      ThreatFox   & query\_status $\neq$ \texttt{no\_result} & abuse.ch IOC database \\
-      Cinsscore   & IP in CINS Army List & CINS IPS sensor network \\
-      OpenPhish   & IP in DNS-resolved feed & Phishing URL feed \\
-      \bottomrule
-    \end{tabular}
-  \end{table}
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}p{2.2cm}p{4.2cm}p{4.2cm}@{}}
+    \toprule
+    \textbf{Provider} & \textbf{Threshold / Rule} & \textbf{Data source} \\
+    \midrule
+    VirusTotal  & malicious + suspicious votes        & Multi-engine AV aggregate \\
+    AbuseIPDB   & confidence $>$25 $\to$ malicious; $>$15 $\to$ suspicious
+                                                       & Community reports, 30-day window \\
+    Censys      & \texttt{c2} label at host or service & Active internet-wide scan \\
+    ThreatFox   & query\_status $\neq$ \texttt{no\_result} & abuse.ch IOC database \\
+    Cinsscore   & IP in CINS Army List                 & CINS IPS sensor network \\
+    OpenPhish   & IP in DNS-resolved feed              & Phishing URL feed \\
+    \bottomrule
+  \end{tabular}
 \end{frame}
 
-\begin{frame}{Backup: Wave Group Structure}
-  \begin{lstlisting}[basicstyle=\ttfamily\small, frame=none]
+\begin{frame}[fragile]{Backup: Wave Group Structure}
+  \begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=none]
 group_wave_N/
-  input.csv                          # TLScope output (~2,400 IPs)
+  input.csv               (TLScope output, ~2400 IPs)
   input/
-    report_2024-01-01_12_00_00.csv   # Collection run 1
-    report_2024-01-04_12_00_00.csv   # Collection run 2 (3 days later)
+    report_2024-01-01.csv (run 1)
+    report_2024-01-04.csv (run 2, 3 days later)
     ...
   group_analysis_out_dir/
-    out_logs.txt                     # Run stats & per-provider metrics
-    all_zero.csv                     # IPs never detected
-    non_zero.csv                     # IPs detected by >= 1 provider
-    figure_*.png                     # Generated graphs
+    out_logs.txt          (stats + per-provider metrics)
+    all_zero.csv          (IPs never detected)
+    non_zero.csv          (IPs detected by >= 1 provider)
+    figure_*.png          (generated graphs)
   \end{lstlisting}
 \end{frame}
 
 \begin{frame}{Backup: Related Work at a Glance}
-  \small
-  \begin{tabular}{p{2.5cm}p{2cm}p{6cm}}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{2cm}p{1.5cm}p{7cm}@{}}
     \toprule
     \textbf{Paper} & \textbf{Venue} & \textbf{Key relevance to thesis} \\
     \midrule
-    NOTOS & USec'10 & Reputation design; lead time baseline \\
-    EXPOSURE & NDSS'11 & 1.2-day lifespan; time-window limitation \\
-    MANTIS & S\&P'25 & 5× VirusTotal gap; lifecycle complementarity \\
-    RAPIER & NDSS'24 & Label noise = single-provider flags \\
-    Density & NDSS'25 & Coverage gap = sparse indicator space \\
-    Concept Drift & NDSS'25 & Drift vs.\ genuine expiry distinction \\
-    6Sense & USec'24 & IPv6 future extension \\
-    BEAM & USec'24 & Threat role consistency model \\
-    CalcuLatency & USec'24 & Infrastructure clustering by latency \\
-    Stale Glue & USec'24 & OpenPhish IP attribution noise \\
-    ResolverFuzz & USec'24 & Provider DNS resolver reliability \\
+    NOTOS         & USec'10  & Reputation design; lead time baseline \\
+    EXPOSURE      & NDSS'11  & 1.2-day lifespan; time-window limitation \\
+    MANTIS        & S\&P'25  & 5$\times$ VirusTotal gap; lifecycle complementarity \\
+    RAPIER        & NDSS'24  & Label noise = single-provider flags \\
+    Density       & NDSS'25  & Coverage gap = sparse indicator space \\
+    Concept Drift & NDSS'25  & Drift vs.\ genuine expiry distinction \\
+    6Sense        & USec'24  & IPv6 future extension \\
+    BEAM          & USec'24  & Threat role consistency model \\
+    CalcuLatency  & USec'24  & Infrastructure clustering by latency \\
+    Stale Glue    & USec'24  & OpenPhish IP attribution noise \\
+    ResolverFuzz  & USec'24  & Provider DNS resolver reliability \\
     \bottomrule
   \end{tabular}
 \end{frame}

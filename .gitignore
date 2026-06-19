@@ -1,0 +1,13 @@
+latex/*.
+
+
+# Latex build artifacts
+latex/*.aux
+latex/*.log
+latex/*.nav
+latex/*.out
+latex/*.snm
+latex/*.toc
+latex/*.vrb
+latex/*.lof
+latex/*.lot
