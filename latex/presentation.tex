@@ -259,6 +259,22 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}[fragile]{Backup: Wave Group Structure}
+  \begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=none]
+group_wave_N/
+  input.csv               (TLScope output, ~1000 IPs)
+  input/
+    report_2024-01-01.csv (run 1)
+    report_2024-01-04.csv (run 2, 3 days later)
+    ...
+  group_analysis_out_dir/
+    out_logs.txt          (stats + per-provider metrics)
+    all_zero.csv          (IPs never detected)
+    non_zero.csv          (IPs detected by >= 1 provider)
+    figure_*.png          (generated graphs)
+  \end{lstlisting}
+\end{frame}
+
 % ============================================================
 \section{Related Work}
 % ============================================================
@@ -457,6 +473,7 @@
   \end{columns}
 \end{frame}
 
+% == Page 15 ==================================================
 \begin{frame}{Internet Scanning: 6Sense}
   \textbf{Williams et al., USENIX Sec 2024} — \emph{6Sense: Internet-Wide IPv6 Scanning}
 
@@ -676,22 +693,6 @@
     OpenPhish   & IP in DNS-resolved feed              & Phishing URL feed \\
     \bottomrule
   \end{tabular}
-\end{frame}
-
-\begin{frame}[fragile]{Backup: Wave Group Structure}
-  \begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=none]
-group_wave_N/
-  input.csv               (TLScope output, ~2400 IPs)
-  input/
-    report_2024-01-01.csv (run 1)
-    report_2024-01-04.csv (run 2, 3 days later)
-    ...
-  group_analysis_out_dir/
-    out_logs.txt          (stats + per-provider metrics)
-    all_zero.csv          (IPs never detected)
-    non_zero.csv          (IPs detected by >= 1 provider)
-    figure_*.png          (generated graphs)
-  \end{lstlisting}
 \end{frame}
 
 \begin{frame}{Backup: Related Work at a Glance}
