@@ -200,7 +200,7 @@
 
 \begin{frame}{Data Collection Pipeline}
   \begin{columns}[T]
-    \column{0.38\textwidth}
+    \column{0.40\textwidth}
       \textbf{Setup}
       \begin{itemize}\setlength\itemsep{0.25em}
         \item Input: $\sim$2,400 TLScope-classified IPs per wave
@@ -212,7 +212,6 @@
     \column{0.60\textwidth}
       \textbf{Provider query summary}
       \vspace{0.3em}
-
       \begin{tabular}{@{}p{2cm}p{2.2cm}p{3.2cm}@{}}
         \toprule
         \textbf{Provider} & \textbf{Query} & \textbf{Classification} \\
@@ -259,7 +258,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Backup: Wave Group Structure}
+\begin{frame}[fragile]{Wave Group Structure}
   \begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=none]
 group_wave_N/
   input.csv               (TLScope output, ~1000 IPs)
@@ -287,18 +286,17 @@ group_wave_N/
     \toprule
     \textbf{Paper} & \textbf{Venue} & \textbf{Relevance to thesis} \\
     \midrule
-    TLScope        & WWW 2024          & Ground truth source \\
     NOTOS          & USENIX Sec '10    & IP/domain reputation design \\
     EXPOSURE       & NDSS 2011         & Passive DNS; 1.2-day lifespan \\
-    MANTIS         & S\&P 2025         & Early detection vs.\ persistence \\
     RAPIER         & NDSS 2024         & Label noise in TI feeds \\
-    Density Boosts & NDSS 2025         & Sparsity explains coverage gaps \\
-    Concept Drift  & NDSS 2025         & Temporal classification churn \\
     6Sense         & USENIX Sec '24    & IPv6 scanning (future work) \\
     BEAM           & USENIX Sec '24    & Threat role consistency model \\
     CalcuLatency   & USENIX Sec '24    & Infrastructure clustering \\
     Stale Glue     & USENIX Sec '24    & OpenPhish IP attribution noise \\
     ResolverFuzz   & USENIX Sec '24    & Provider DNS resolver reliability \\
+    MANTIS         & S\&P 2025         & Early detection vs.\ persistence \\
+    Density Boosts & NDSS 2025         & Sparsity explains coverage gaps \\
+    Concept Drift  & NDSS 2025         & Temporal classification churn \\
     \bottomrule
   \end{tabular}
   \end{center}

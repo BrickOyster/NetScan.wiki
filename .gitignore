@@ -11,3 +11,6 @@ latex/*.toc
 latex/*.vrb
 latex/*.lof
 latex/*.lot
+latex/*.synctex.gz
+latex/*.fdb_latexmk
+latex/*.fls
