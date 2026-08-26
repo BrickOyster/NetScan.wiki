@@ -610,18 +610,81 @@ group_wave_N/
 \section{Results}
 % ============================================================
 
-\begin{frame}{Results (Preliminary / Placeholder)}
-  \begin{center}
-    \itshape Results pending completion of data collection and analysis.
-  \end{center}
+\begin{frame}{Results: Coverage Gap \& Detection Lag}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{7 waves, 16,021 IPs tracked}\\
+      {\small Dec 2025 -- Jul 2026, every 3 days, 1--2 months each}
 
-  \smallskip
-  \textbf{Expected findings:}
-  \begin{itemize}\setlength\itemsep{3pt}
-    \item Coverage gap: many TLScope IPs never detected by any provider
-    \item Non-trivial lag: days to weeks until first feed flag
-    \item Low inter-provider overlap: distinct subsets per provider
-    \item Provider-specific lifetime profiles reflecting retention policies
+      \vspace{0.6em}
+      \begin{block}{RQ1 --- Coverage gap}
+        \centering
+        {\Huge\bfseries\color{expred} 81.0\%}\\[0.2em]
+        {\small never flagged by \emph{any} of 6 providers\\(12,980 / 16,021 IPs)}
+      \end{block}
+      {\footnotesize Consistent across waves: 73.1\%--87.1\%, no trend over time.}
+
+    \column{0.5\textwidth}
+      \begin{block}{RQ1 --- Detection lag}
+        Of the 3,041 IPs ever detected:
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{46.3\%} flagged with zero lag
+          \item \textbf{39.5\%} flagged only after missing the first cycle
+        \end{itemize}
+      \end{block}
+      {\footnotesize Immediate-detection rate varies 29.2\%--70.4\% by wave --- no fixed
+      system-wide latency.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Results: Agreement \& Lifetime}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \textbf{RQ3 --- Inter-provider agreement}
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Engines agree} & \textbf{IPs} & \textbf{\%} \\
+        \midrule
+        Exactly 1 & 2,539 & 83.5\% \\
+        Exactly 2 & 302   & 9.9\%  \\
+        Exactly 3 & 92    & 3.0\%  \\
+        4 or more & 108   & 3.6\%  \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.5em}
+      \begin{alertblock}{Exception}
+        \small BitDefender \& G-Data: Jaccard~=~1.0 in \textbf{every} wave --- shared
+        underlying engine.
+      \end{alertblock}
+
+    \column{0.48\textwidth}
+      \textbf{RQ2 --- Indicator lifetime}\\
+      {\small \emph{Criminal IP}: only engine in the top-3 in all 7 waves}
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item Avg.\ lifetime: \textbf{8.4--32.0 days} (3.5$\times$ spread)
+        \item Peak detection \% trends \textbf{downward} in later waves
+      \end{itemize}
+      \vspace{0.4em}
+      {\small No single engine dominates both lifetime \emph{and} peak detection
+      consistently --- behaviour tracks the wave's infrastructure, not a fixed
+      per-engine profile.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Limitations}
+  \begin{itemize}\setlength\itemsep{5pt}
+    \item \textbf{Ground truth is imperfect:} TLScope precision $\approx$91\% $\Rightarrow$ up to
+      $\sim$9\% of tracked IPs could be false positives, inflating the 81.0\% gap --- an
+      \emph{upper bound}, not an unbiased estimate.
+    \item \textbf{3-day sampling grain:} lag/lifetime below one cycle is indistinguishable from
+      zero; the 46.3\% ``zero lag'' figure is itself an upper bound on true same-day detection.
+    \item \textbf{Selection bias:} TLScope detects on TLS handshake behaviour --- the measured gap
+      reflects ecosystem coverage of \emph{that} threat surface, not of malicious infrastructure
+      in general.
+    \item \textbf{No benign control set:} measures provider recall on malicious IPs only, not
+      false-positive rate or precision.
   \end{itemize}
 \end{frame}
 
@@ -631,7 +694,7 @@ group_wave_N/
 
 \begin{frame}{Conclusion}
   \begin{itemize}
-    \item \textbf{Ground truth:} TLScope-classified malicious IPs ($\sim$2,400 per wave)
+    \item \textbf{Ground truth:} TLScope-classified malicious IPs (16,021 across 7 waves)
     \item \textbf{Tracking:} 6 providers, every 3 days, 1--2 months
     \item \textbf{Metrics:} Detection lag, indicator lifetime, inter-provider agreement
     \item \textbf{Contribution:} First systematic longitudinal measurement of IP indicator
@@ -640,9 +703,11 @@ group_wave_N/
 
   \vspace{0.8em}
   \begin{block}{The big picture}
-    TLScope provides early detection potentially \textbf{days to weeks before public feeds}.\\
-    This thesis \textbf{quantifies that gap} and characterises how it varies across providers,
-    IP groups, and time.
+    \textbf{81.0\%} of TLScope-flagged IPs never surface in any of six public feeds; among
+    the rest, agreement between detecting engines is low (83.5\% flagged by only one).\\
+    TLScope provides early detection days to weeks before public feeds catch up ---
+    this thesis \textbf{quantifies that gap} with real longitudinal measurement, not a
+    prediction.
   \end{block}
 \end{frame}
 

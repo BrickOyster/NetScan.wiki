@@ -85,6 +85,26 @@
 \usepackage{csquotes}
 \usepackage{pdfpages}
 \usepackage[acronym, toc]{glossaries}
+\makeglossaries
+
+\newacronym{tls}{TLS}{Transport Layer Security}
+\newacronym{https}{HTTPS}{Hypertext Transfer Protocol Secure}
+\newacronym{c2}{C2}{command-and-control}
+\newacronym{ioc}{IOC}{indicator of compromise}
+\newacronym{jarm}{JARM}{a TLS server fingerprinting method by Salesforce Engineering}
+\newacronym{dns}{DNS}{Domain Name System}
+\newacronym{ttl}{TTL}{time to live}
+\newacronym{asn}{ASN}{autonomous system number}
+\newacronym{bgp}{BGP}{Border Gateway Protocol}
+\newacronym{ml}{ML}{machine learning}
+\newacronym{gnn}{GNN}{graph neural network}
+\newacronym{api}{API}{application programming interface}
+\newacronym{ip}{IP}{Internet Protocol}
+\newacronym{ipv4}{IPv4}{Internet Protocol version 4}
+\newacronym{ipv6}{IPv6}{Internet Protocol version 6}
+\newacronym{cli}{CLI}{command-line interface}
+\newacronym{csv}{CSV}{comma-separated values}
+\newacronym{rq}{RQ}{research question}
 
 % ============================================================
 \begin{document}
@@ -144,9 +164,12 @@ that identifies malicious servers through machine learning without inspecting pa
 Each IP is tracked every three days across all providers for one to two months, measuring
 \textbf{detection lag} (how quickly providers identify what TLScope has already found),
 \textbf{indicator persistence} (how long a detection is maintained), and
-\textbf{inter-provider agreement}. Results quantify the gap between specialised active scanning and
-public feed coverage, contributing to a broader understanding of threat intelligence ecosystem
-effectiveness and the temporal lifecycle of malicious indicators.
+\textbf{inter-provider agreement}. Across seven collection waves covering 16\,021 TLScope-identified
+IPs, 81.0\% were never flagged by any of the six tracked providers, and among those that were,
+agreement was low, with 83.5\% of detected IPs flagged by only a single detecting engine. These
+results quantify a substantial gap between specialised active scanning and public feed coverage,
+contributing to a broader understanding of threat intelligence ecosystem effectiveness and the
+temporal lifecycle of malicious indicators.
 
 \bigskip\noindent
 \textbf{Keywords:} threat intelligence, indicator of compromise, malicious IP, VirusTotal,
@@ -161,18 +184,28 @@ TLS fingerprinting, detection lag, indicator lifetime, botnet
 
 Οι δημόσιες ροές πληροφοριών για απειλές αποτελούν σημαντικό εργαλείο για τον εντοπισμό
 κακόβουλης δραστηριότητας στο διαδίκτυο. Στην παρούσα εργασία διερευνάται η διάρκεια ζωής
-κακόβουλων δεικτών σε έξι δημόσιες ροές (VirusTotal, AbuseIPDB, Censys, ThreatFox, Cinsscore
-και OpenPhish), χρησιμοποιώντας ως δεδομένα αναφοράς διευθύνσεις IP που έχουν ταξινομηθεί ως
-κακόβουλες από το εργαλείο TLScope. Κάθε διεύθυνση παρακολουθείται ανά τρεις ημέρες σε κάθε
+κακόβουλων δεικτών σε έξι δημόσιες ροές (\foreignlanguage{english}{VirusTotal},
+\foreignlanguage{english}{AbuseIPDB}, \foreignlanguage{english}{Censys},
+\foreignlanguage{english}{ThreatFox}, \foreignlanguage{english}{Cinsscore}
+και \foreignlanguage{english}{OpenPhish}), χρησιμοποιώντας ως δεδομένα αναφοράς διευθύνσεις
+\foreignlanguage{english}{IP} που έχουν ταξινομηθεί ως
+κακόβουλες από το εργαλείο \foreignlanguage{english}{TLScope}. Κάθε διεύθυνση παρακολουθείται ανά τρεις ημέρες σε κάθε
 πάροχο για διάστημα ενός έως δύο μηνών, με σκοπό τη μέτρηση της καθυστέρησης ανίχνευσης,
-της επιμονής των δεικτών και του βαθμού συμφωνίας μεταξύ των παρόχων. Τα αποτελέσματα
-ποσοτικοποιούν το χάσμα μεταξύ εξειδικευμένης ενεργής σάρωσης TLS και της κάλυψης από δημόσιες
-ροές πληροφοριών, συμβάλλοντας στην κατανόηση της αποτελεσματικότητας του οικοσυστήματος
-Threat Intelligence.
+της επιμονής των δεικτών και του βαθμού συμφωνίας μεταξύ των παρόχων. Σε επτά κύκλους συλλογής
+δεδομένων, που κάλυψαν 16.021 διευθύνσεις \foreignlanguage{english}{IP} ταξινομημένες από το
+\foreignlanguage{english}{TLScope}, το 81,0\% δεν
+επισημάνθηκε ποτέ από κανέναν από τους έξι παρόχους που παρακολουθήθηκαν, ενώ μεταξύ των
+υπολοίπων η συμφωνία ήταν χαμηλή, καθώς το 83,5\% των δεικτών που εντοπίστηκαν επισημάνθηκαν από
+μόνο μία μηχανή ανίχνευσης. Τα αποτελέσματα αυτά ποσοτικοποιούν ένα σημαντικό χάσμα μεταξύ
+εξειδικευμένης ενεργής σάρωσης \foreignlanguage{english}{TLS} και της κάλυψης από δημόσιες ροές πληροφοριών, συμβάλλοντας
+στην κατανόηση της αποτελεσματικότητας του οικοσυστήματος
+\foreignlanguage{english}{Threat Intelligence}.
 
 \bigskip\noindent
-\textbf{Λέξεις-κλειδιά:} πληροφορίες απειλών, δείκτης παραβίασης, κακόβουλη IP,
-VirusTotal, αποτύπωμα TLS, καθυστέρηση ανίχνευσης, διάρκεια ζωής δείκτη, botnet
+\textbf{Λέξεις-κλειδιά:} πληροφορίες απειλών, δείκτης παραβίασης, κακόβουλη
+\foreignlanguage{english}{IP},
+\foreignlanguage{english}{VirusTotal}, αποτύπωμα \foreignlanguage{english}{TLS}, καθυστέρηση ανίχνευσης, διάρκεια ζωής δείκτη,
+\foreignlanguage{english}{botnet}
 
 \selectlanguage{english}
 \cleardoublepage
@@ -197,6 +230,10 @@ empirical foundation of this work.
 
 \listoftables
 \addcontentsline{toc}{chapter}{List of Tables}
+\cleardoublepage
+
+\glsaddall
+\printglossary[type=\acronymtype, title={List of Abbreviations}, nonumberlist]
 \cleardoublepage
 
 % ============================================================
@@ -241,8 +278,8 @@ This thesis addresses the following research questions:
 
 The study uses IP addresses classified as malicious by \textbf{TLScope}
 \cite{theofanous2024tlscope}, an active TLS fingerprinting system, as ground truth.
-Each group of approximately 2\,400 malicious IPs is tracked every three days across six providers
-for one to two months. Six providers are evaluated:
+Each group of 1\,596--2\,728 malicious IPs (16\,021 IPs across seven completed groups) is tracked
+every three days across six providers for one to two months. Six providers are evaluated:
 
 \begin{itemize}
   \item \textbf{VirusTotal} --- multi-engine antivirus aggregate
@@ -389,7 +426,10 @@ covering time-based, DNS-answer-based, TTL-based, and domain-name-based features
 $\sim$98\% accuracy with a C4.5 decision tree on 100 billion DNS requests. Their finding of a
 1.2-day average malicious domain lifespan is directly relevant to the thesis: if TLScope-identified
 IPs host similarly short-lived campaigns, public feeds may structurally miss them before evidence
-accumulates.
+accumulates. This is consistent with the thesis's own finding that 81.0\% of TLScope-identified IPs
+were never flagged by any provider across the full observation window
+(Chapter~\ref{ch:results}): a substantial share may simply never generate enough evidence within
+a provider's detection window, regardless of how long that window is.
 
 \subsection{MANTIS}
 
@@ -402,8 +442,11 @@ VirusTotal alone.
 
 MANTIS and this thesis address complementary lifecycle phases: MANTIS handles \emph{entry} into
 threat feeds, while this thesis handles \emph{persistence and exit}. MANTIS's finding that it
-detects 5$\times$ more malicious domains than VirusTotal validates the thesis's hypothesis of
-significant public feed coverage gaps.
+detects 5$\times$ more malicious domains than VirusTotal anticipates the thesis's own measured
+coverage gap: 81.0\% of TLScope-identified IPs were never flagged by any of the six tracked
+providers over a one-to-two-month window (Chapter~\ref{ch:results}), a gap at least as large as
+MANTIS's, though the two are measured on different units (domains vs.\ IPs) and time bases (daily
+rate vs.\ full-window absence).
 
 \section{Temporal and Longitudinal Studies of Threat Indicators}
 
@@ -428,7 +471,12 @@ traffic detection under low-quality training data with up to 45\% label noise. R
 distributional observation that malicious traffic is scattered across feature space while benign
 traffic is concentrated. This is directly applicable to the thesis: if a TLScope-identified IP is
 flagged by most providers, it likely sits in a dense malicious region (high confidence); if only
-one provider flags it, it likely sits in a sparse region (potential noise).
+one provider flags it, it likely sits in a sparse region (potential noise). The thesis's own
+inter-provider agreement results confirm that the sparse case dominates in practice: 83.5\% of
+ever-detected IPs are flagged by exactly one engine (Chapter~\ref{ch:results}), meaning most
+provider-confirmed detections in this dataset would fall on the low-confidence, noise-prone side
+of RAPIER's density distinction, and only a small minority (16.5\%) carry the multi-source
+corroboration RAPIER associates with dense, high-confidence regions.
 
 \subsection{Density-Based Robustness}
 
@@ -436,7 +484,10 @@ Tian et al.\ \cite{tian2025density} identified feature sparsity as a root cause 
 failure modes in AI-driven malware detection, including vulnerability to poisoning attacks, evasion
 attacks, and concept drift. Provider coverage gaps in the thesis correspond to the sparsity
 problem: TLScope-identified IPs never flagged by any public feed likely fall in sparse regions
-of the threat indicator space where provider training data is thin.
+of the threat indicator space where provider training data is thin. The scale of this coverage gap
+--- 81.0\% of TLScope-identified IPs never flagged by any tracked provider (Chapter
+\ref{ch:results}) --- suggests that, in this dataset, the sparse region is not a minority edge
+case but the dominant regime.
 
 \section{Internet-Wide Scanning}
 
@@ -505,10 +556,10 @@ The study produces two primary measurements per provider:
 
 \subsection{Input Groups}
 
-Each group consists of approximately 2\,400 IP addresses classified as malicious by TLScope.
-Groups are stored in \texttt{group\_wave\_N/} directories and each contains a CSV with columns
-\texttt{IP}, \texttt{Port}, and \texttt{label}. Only rows where \texttt{label} $\neq$
-\texttt{benign} are processed.
+Each group consists of roughly 1\,600--2\,700 IP addresses classified as malicious by TLScope
+(seven completed groups, 16\,021 IPs in total). Groups are stored in \texttt{group\_wave\_N/}
+directories and each contains a CSV with columns \texttt{IP}, \texttt{Port}, and \texttt{label}.
+Only rows where \texttt{label} $\neq$ \texttt{benign} are processed.
 
 \subsection{Collection Schedule}
 
@@ -539,6 +590,7 @@ provider.
 \end{table}
 
 \subsection{Rate Limiting}
+\label{sec:rate_limiting}
 
 VirusTotal enforces hourly and daily API quotas. A background \texttt{quota\_worker} task monitors
 remaining quota every $\sim$17 minutes and cancels all fetch tasks when the daily limit is reached.
@@ -548,11 +600,37 @@ downloaded once at startup and all IPs are checked locally.
 
 \section{Analysis}
 
-\subsection{Indicator Lifetime}
+\subsection{Notation}
+\label{sec:notation}
 
-An indicator for a given (IP, provider) pair is considered \textbf{expired} after 2 consecutive
-non-detections (\texttt{EXPIRED\_AFTER} = 2). The lifetime is the cumulative number of days the IP
-was detected by that provider before expiry.
+For a tracked (IP, provider) pair $(i,p)$, let $d_1 < d_2 < \dots < d_n$ be the collection dates for
+$i$'s group (nominally $\Delta = d_{t+1}-d_t = 3$ days, \S\ref{ch:methodology}) and let
+$x_t(i,p) \in \{0,1\}$ indicate whether provider $p$ classified $i$ as \emph{malicious} or
+\emph{suspicious} on cycle $t$.
+
+\textbf{Detection lag.} Let $\tau(i,p) = \min\{t : x_t(i,p) = 1\}$ be the first cycle on which $p$
+detects $i$. Detection lag is measured in cycles relative to the group's start,
+$\mathrm{Lag}(i,p) = \tau(i,p) - 1$; if $i$ is never detected by $p$, lag is undefined (right-censored
+by the observation window rather than equal to some finite value).
+
+\textbf{Indicator lifetime.} An indicator is considered \textbf{expired} after 2 consecutive
+non-detections (\texttt{EXPIRED\_AFTER} = 2). Once first detected at $\tau(i,p)$, every subsequent
+cycle --- whether a detection or a single intervening miss --- extends the indicator's lifetime by
+$\Delta$; the indicator expires, and stops accumulating lifetime, on the second consecutive miss.
+Concretely, if $t^*(i,p)$ is the first cycle at which two consecutive misses have occurred since
+$\tau(i,p)$, the lifetime is
+\[
+  L(i,p) = \bigl(t^*(i,p) - \tau(i,p) - 1\bigr) \cdot \Delta ,
+\]
+i.e.\ the cumulative time from first detection up to, but excluding, the confirming second miss ---
+a single isolated miss does not itself end the indicator, but two in a row do.
+
+\textbf{Inter-provider agreement.} For an engine $e$ (a VirusTotal sub-engine or another provider),
+let $D_e = \{(i,p) : \exists\, t,\ x_t(i,e)=1\}$ be the set of IPs it ever flags. Pairwise agreement
+between engines $a$ and $b$ is the Jaccard index
+\[
+  J(a,b) = \frac{|D_a \cap D_b|}{|D_a \cup D_b|} .
+\]
 
 \subsection{Aggregate Statistics}
 
@@ -571,6 +649,22 @@ For the three providers with the highest peak detection percentage, the followin
   \item Malicious report counts over time.
   \item Average indicator lifetime (days).
 \end{itemize}
+
+\section{Ethical Considerations}
+
+Every provider in Chapter~\ref{ch:providers} is queried through its own documented public API or
+download endpoint, within the rate limits each provider enforces (\S\ref{sec:rate_limiting}); no
+provider's access controls are bypassed, and no authentication beyond a standard per-provider API
+key (Appendix~\ref{app:config}) is used. NetScan does not itself connect to, probe, or exchange
+traffic with the tracked malicious IPs: five of the six providers (AbuseIPDB, Censys, ThreatFox,
+Cinsscore, OpenPhish) return already-collected reputation data about the target IP without NetScan
+contacting that IP at all. The one exception is VirusTotal, whose rescan endpoint causes
+VirusTotal's own infrastructure --- not NetScan --- to actively probe the target
+(\S\ref{ch:implementation}); NetScan's role there is limited to requesting that scan and reading
+back the result. No traffic to or from the tracked infrastructure is captured or decrypted by this
+study. The tracked indicators are server-side infrastructure addresses drawn from an already
+published upstream classification (TLScope), not end-user or personally identifiable data, and are
+retained locally for research purposes only.
 
 % ============================================================
 \chapter{Threat Intelligence Providers}
@@ -648,49 +742,287 @@ source of incorrect IP attribution.
 
 \section{Fetch Pipeline}
 
+VirusTotal's per-IP analysis is asynchronous on VirusTotal's own side: a submitted rescan must be
+polled until its status transitions to \texttt{completed}, and each poll iteration itself waits a
+multiple of \texttt{WAITING\_TIME} (\S\ref{ch:providers}, VirusTotal). An earlier, single-pool
+design queried every provider for a given IP from the same worker, so that worker sat blocked on
+VirusTotal's polling loop before it could move on to the next IP, even though the other providers'
+queries for that same IP had already completed in a fraction of the time. The pipeline is
+consequently split into two cooperating pools connected by a second, internal queue:
+
 \begin{enumerate}
-  \item At startup, Cinsscore and OpenPhish lists are downloaded and held in memory.
+  \item At startup, Cinsscore and OpenPhish lists are downloaded once and held in memory.
   \item For each input CSV in the folder, a new output file is created.
-  \item A pool of async workers pulls IPs from a queue.
-  \item Each worker queries all configured providers sequentially for the current IP, then writes
-    one row.
-  \item A separate \texttt{quota\_worker} background task monitors VirusTotal's daily quota.
-  \item Workers sleep 32 seconds between IPs to respect rate limits.
+  \item A pool of \texttt{-w} \textbf{producer} workers pulls IPs from the input queue. For each IP,
+    a producer submits the VirusTotal rescan \emph{without waiting for it to complete}, then queries
+    every other configured provider (AbuseIPDB, ThreatFox, Cinsscore, OpenPhish) synchronously. The
+    partial result --- including the VirusTotal analysis id --- is handed off to a second,
+    VirusTotal-result queue.
+  \item A pool of \texttt{-vw} \textbf{consumer} workers pulls partial results from that second
+    queue, polls the corresponding VirusTotal analysis until it reports \texttt{completed}, merges
+    the result into the row, and writes the completed row to the output CSV.
+  \item A separate \texttt{quota\_worker} background task monitors VirusTotal's daily quota and
+    cancels every producer and consumer task if it is exhausted.
+  \item Producers sleep 32 seconds between IPs to respect per-provider rate limits; the VirusTotal
+    polling loop inside each consumer applies its own independent backoff.
 \end{enumerate}
 
-\section{Output Format}
+This decouples the dominant source of per-IP latency --- VirusTotal polling --- from retrieval of
+every other provider's data: while a consumer waits on VirusTotal for one IP, producers continue
+submitting rescans and fetching AbuseIPDB/ThreatFox/Cinsscore/OpenPhish data for subsequent IPs,
+rather than the whole pipeline stalling on a single in-flight VirusTotal analysis. File I/O (CSV
+input/output, per-wave output folder creation) is performed asynchronously via the \texttt{anyio}
+library so that large file reads and writes do not block the same event loop that drives the
+provider queries.
+
+\section{Fetch Output Format}
 
 Each report CSV contains per-IP columns including \texttt{total\_votes} (aggregate vote counts),
 \texttt{report} (per-provider binary classifications), and raw provider response fields
 (\texttt{vt\_response}, \texttt{ai\_response}, \texttt{tf\_response}, etc.).
+
+\section{Analysis Output}
+
+Running \texttt{runanalysis.py} on a wave folder writes the following files to an output
+subdirectory (\texttt{group\_analysis\_out\_dir/} by default) inside that folder:
+
+\begin{table}[h]
+  \centering
+  \caption{Files produced by the analysis pipeline.}
+  \label{tab:analysis_output}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    \textbf{File} & \textbf{Content} \\
+    \midrule
+    \texttt{out\_logs.txt}       & Run arguments and all computed statistics (Total Stats, Report Stats) \\
+    \texttt{all\_zero.csv}       & IPs with zero malicious votes from any provider \\
+    \texttt{non\_zero.csv}       & IPs detected by at least one provider at least once \\
+    \texttt{ip\_port\_series.csv}  & Per-host vote history (\texttt{IP}, \texttt{Port}, \texttt{Group}, \texttt{Date}, votes) \\
+    \texttt{total\_series.csv}   & Aggregate/diff/percentage series, one row per collection cycle \\
+    \texttt{engine\_series.csv}  & Per-engine count/percentage series, one row per engine per cycle \\
+    \texttt{engine\_summary.csv} & Per-engine average lifetime, peak detection percentage, and
+      ever-detected IP count (\S\ref{sec:agreement_vs_chance}) \\
+    \texttt{group\_available\_fields.json} & Merged schema of every field across all provider
+      responses in the wave's report files (per-engine field groups collapsed to one
+      representative sample), for schema inspection without hand-parsing raw CSVs \\
+    \texttt{figure\_*.png}       & Generated graphs (aggregate, diff, per-host, top-engine detail) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All numerical results in Chapter~\ref{ch:results} are drawn directly from these files.
 
 % ============================================================
 \chapter{Results}
 \label{ch:results}
 % ============================================================
 
-\textit{This chapter will present the experimental results once data collection and analysis are
-complete.}
+This chapter presents empirical results from seven completed collection waves
+(\texttt{group\_wave\_1} through \texttt{group\_wave\_7}), covering 16\,021 TLScope-classified IP
+observations tracked every three days over one-to-two-month windows between December 2025 and
+July 2026. Per-wave figures and raw statistics are available under each wave's
+\texttt{group\_analysis\_out\_dir/}; this chapter reports the aggregate and per-wave numbers drawn
+from them. The methodological caveats that bound how these numbers should be read --- ground-truth
+imperfection, sampling granularity, and selection bias among them --- are addressed together in
+\S\ref{sec:threats_to_validity} rather than repeated at each figure.
 
 \section{Detection Rate Overview}
 
-\textit{Placeholder: aggregate detection percentage per provider across all wave groups.}
+Table~\ref{tab:detection_overview} summarises, for each wave, how many TLScope-identified IPs were
+ever flagged by at least one tracked provider versus never flagged during the entire observation
+window.
+
+\begin{table}[h]
+  \centering
+  \caption{Detection outcome per wave: IPs never flagged by any provider versus ever detected.}
+  \label{tab:detection_overview}
+  \begin{tabular}{lrrrr}
+    \toprule
+    \textbf{Wave} & \textbf{Total IPs} & \textbf{Never detected} & \textbf{Ever detected} & \textbf{Never detected \%} \\
+    \midrule
+    1 & 2\,591 & 1\,900 & 691 & 73.3\% \\
+    2 & 2\,062 & 1\,507 & 555 & 73.1\% \\
+    3 & 2\,728 & 2\,188 & 540 & 80.2\% \\
+    4 & 2\,474 & 2\,144 & 330 & 86.7\% \\
+    5 & 1\,596 & 1\,390 & 206 & 87.1\% \\
+    6 & 2\,470 & 2\,079 & 391 & 84.2\% \\
+    7 & 2\,100 & 1\,772 & 328 & 84.4\% \\
+    \midrule
+    \textbf{Total} & \textbf{16\,021} & \textbf{12\,980} & \textbf{3\,041} & \textbf{81.0\%} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Across all seven waves, \textbf{81.0\% of TLScope-identified malicious IPs (12\,980 of 16\,021)
+were never flagged by any of the tracked providers} at any point during their observation window.
+The never-detected rate is consistent across waves, ranging from 73.1\% to 87.1\%, with no clear
+trend over calendar time. This is the headline result of the thesis: the large majority of servers
+that active TLS fingerprinting identifies as malicious never surface in public threat intelligence
+feeds at all, independent of detection lag.
 
 \section{Detection Lag}
 
-\textit{Placeholder: distribution of days from group collection date to first provider detection.}
+Because collection runs every three days, detection lag is measured in units of one collection
+cycle rather than in continuous days. Of the 3\,041 IPs that were eventually detected at least
+once, 1\,407 (46.3\%) were flagged on the very first collection cycle (zero lag relative to the
+group's start date), while 1\,201 (39.5\%) were not detected on the first cycle but were flagged on
+a later one. The remaining IPs correspond to groups whose first available sample fell outside the
+expected collection schedule and are excluded from this lag breakdown.
+
+The immediate-detection fraction varies substantially by wave, from 29.2\% (wave 1) to 70.4\%
+(wave 5), with no consistent trend across waves. This variation is consistent with detection lag
+depending heavily on which specific hosting infrastructure and campaign type a given wave's IPs
+belong to, rather than on a fixed system-wide latency.
 
 \section{Indicator Lifetime}
 
-\textit{Placeholder: average indicator lifetime per provider with standard deviations.}
+Per-engine lifetime and peak-detection statistics are computed for every distinct engine that
+appears in a provider's report --- for VirusTotal specifically, this means each of the
+third-party antivirus and blocklist engines VirusTotal aggregates internally (e.g.\ \emph{Criminal
+IP}, \emph{SOCRadar}, \emph{BitDefender}), rather than VirusTotal as a single aggregate. Table
+\ref{tab:top_engine} tracks \emph{Criminal IP}, the only engine that appeared among the three
+highest peak-detection engines in every one of the seven waves.
+
+\begin{table}[h]
+  \centering
+  \caption{Average indicator lifetime and peak detection percentage for the Criminal IP engine,
+    the single most consistently active detector across all seven waves.}
+  \label{tab:top_engine}
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Wave} & \textbf{Average lifetime (days)} & \textbf{Max detection \%} \\
+    \midrule
+    1 & 8.5  & 17.9\% \\
+    2 & 22.1 & 18.7\% \\
+    3 & 25.5 & 12.8\% \\
+    4 & 32.0 & 8.0\%  \\
+    5 & 11.1 & 5.0\%  \\
+    6 & 11.3 & 5.5\%  \\
+    7 & 8.4  & 4.0\%  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Average lifetime for Criminal IP ranges from 8.4 to 32.0 days, more than a 3.5$\times$ spread across
+waves, while its peak detection percentage trends downward across the later waves (from
+$\sim$18\% in waves 1--2 to $\sim$4--8\% in waves 4--7). Other engines recur across multiple waves
+without appearing in all seven: \emph{SOCRadar} appears among the top three in five of seven
+waves (average lifetime 7.9--32.4 days), \emph{alphaMountain.ai} in four of the later waves
+(4--7; average lifetime 20.0--37.0 days), and \emph{ThreatFox} and \emph{AbuseIPDB} each in two
+waves. No single engine dominates consistently in both lifetime and peak percentage simultaneously.
 
 \section{Inter-Provider Agreement}
 
-\textit{Placeholder: Venn diagrams and overlap matrices for provider co-detection rates.}
+Table~\ref{tab:agreement} aggregates, across all seven waves, how many detected engines flagged
+each of the 3\,041 ever-detected IPs.
+
+\begin{table}[h]
+  \centering
+  \caption{Number of detecting engines per ever-detected IP, aggregated across all seven waves.}
+  \label{tab:agreement}
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Engines agreeing} & \textbf{IP count} & \textbf{\% of ever-detected} \\
+    \midrule
+    Exactly 1  & 2\,539 & 83.5\% \\
+    Exactly 2  & 302    & 9.9\%  \\
+    Exactly 3  & 92     & 3.0\%  \\
+    4 or more  & 108    & 3.6\%  \\
+    \midrule
+    \textbf{Total} & \textbf{3\,041} & \textbf{100.0\%} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Agreement between engines is low: 83.5\% of ever-detected IPs are flagged by exactly one engine,
+and fewer than 4\% are flagged by four or more. This confirms that different engines cover largely
+distinct, only lightly overlapping subsets of the malicious IP population, directly answering RQ3.
+
+One clear exception recurs across every wave: the pairwise Jaccard similarity between
+\emph{BitDefender} and \emph{G-Data} is exactly 1.0 in all seven waves --- every IP one flags, the
+other flags too, with no exceptions in any wave. This is consistent with the two commercial
+products sharing the same underlying detection engine, which is a documented licensing
+relationship between the two vendors, rather than coincidental correlated detection.
+
+\subsection{Agreement Versus a Chance Baseline}
+\label{sec:agreement_vs_chance}
+
+The low overlap in Table~\ref{tab:agreement} is consistent with two different explanations that a
+purely descriptive count cannot distinguish: either individual engines simply detect few IPs each
+(so singleton detections would dominate even if every engine's hits were an independent random
+draw), or engines are additionally \emph{specialising} --- systematically detecting different IPs
+from one another, beyond what their individual detection rates alone would predict. To separate
+these, for every wave and every engine $e$ with at least one detection, the marginal probability
+$p_e$ that $e$ ever flags a given ever-detected IP is estimated as $p_e = |D_e| / N$, where $N$ is
+that wave's ever-detected count (Table~\ref{tab:detection_overview}) and $D_e$ is as defined in
+\S\ref{sec:notation}. Treating each engine as an independent Bernoulli$(p_e)$ draw per IP, the
+Poisson binomial distribution over the number of engines flagging a given IP gives a
+chance-baseline prediction for the fraction of IPs flagged by exactly one engine, which can be
+compared against the value actually observed in that wave.
+
+\begin{table}[h]
+  \centering
+  \caption{Observed versus chance-predicted fraction of ever-detected IPs flagged by exactly one
+    engine, per wave. The chance prediction uses each engine's own marginal detection rate for that
+    wave (Poisson binomial model, \S\ref{sec:agreement_vs_chance}); observed exceeding predicted
+    indicates specialisation beyond what individually low detection rates alone would produce.}
+  \label{tab:agreement_chance}
+  \begin{tabular}{lrrrr}
+    \toprule
+    \textbf{Wave} & \textbf{Engines} & \textbf{Observed} & \textbf{Chance-predicted} & \textbf{Ratio} \\
+    \midrule
+    1 & 21 & 86.8\% & 59.1\% & 1.47$\times$ \\
+    2 & 26 & 74.8\% & 43.1\% & 1.74$\times$ \\
+    3 & 36 & 81.1\% & 37.0\% & 2.19$\times$ \\
+    4 & 31 & 86.7\% & 43.2\% & 2.00$\times$ \\
+    5 & 23 & 91.3\% & 49.0\% & 1.86$\times$ \\
+    6 & 33 & 88.7\% & 50.5\% & 1.76$\times$ \\
+    7 & 33 & 80.8\% & 39.7\% & 2.03$\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In every one of the seven waves, the observed exactly-one-engine fraction exceeds the chance
+prediction by a wide and consistent margin --- 1.47$\times$ to 2.19$\times$ --- rather than tracking
+it closely, as it would if singleton detections were merely an artefact of each engine's own low
+individual detection rate. This is direct evidence that engines are not drawing independently from
+a shared population of malicious IPs: even after accounting for how rarely each engine detects
+\emph{anything}, IPs that one engine detects are still less likely than chance to also be detected
+by another. Combined with the near-total BitDefender/G-Data overlap immediately above, the two
+findings together indicate that inter-provider disagreement in this dataset is not simple
+sparsity, but reflects real specialisation across largely non-redundant detection surfaces, with
+shared-engine licensing relationships (as with BitDefender/G-Data) the one identifiable exception.
+The independence assumption underlying the chance baseline is itself a simplification --- it treats
+every ever-detected IP as facing identical per-engine marginal probabilities, ignoring any
+correlation induced by shared hosting infrastructure across IPs within a wave --- so the reported
+ratios should be read as a lower bound on the true degree of specialisation, not a precise estimate.
 
 \section{Temporal Evolution}
 
-\textit{Placeholder: aggregate vote and percentage curves over the observation window.}
+Wave 4's aggregate series (14 collection points over 39 days) is representative of the general
+pattern observed across waves: the percentage of IPs with at least one malicious vote stays within
+a narrow band (9.6\%--12.4\%) for the full duration, with no sustained upward or downward trend
+(Figure~\ref{fig:wave4_percentage}). The step-to-step net change (\texttt{diff}) oscillates between
+roughly $-14$ and $+22$ aggregate votes per cycle, with positive and negative contributions of
+comparable magnitude at every step (Figure~\ref{fig:wave4_diff}) --- new detections and lost
+detections roughly balance rather than accumulating in one direction. This suggests that, over a
+one-to-two-month window, provider coverage of a given wave's IPs reaches a rough equilibrium
+quickly rather than continuing to climb as feeds ``catch up'' over time.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{wave4_percentage.png}
+  \caption{Percentage of wave 4 IPs with at least one malicious vote, per collection cycle.}
+  \label{fig:wave4_percentage}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{wave4_diff.png}
+  \caption{Net, positive, and negative components of the step-to-step aggregate vote change for
+    wave 4.}
+  \label{fig:wave4_diff}
+\end{figure}
 
 % ============================================================
 \chapter{Discussion}
@@ -699,23 +1031,33 @@ complete.}
 
 \section{Coverage Gap between TLScope and Public Feeds}
 
-The results are expected to quantify the gap between what TLScope identifies through active TLS
-scanning and what public feeds cover. This gap has been hypothesised by prior work (e.g., MANTIS
-\cite{deniz2025mantis} detects 5$\times$ more malicious domains than VirusTotal alone), but no
-systematic longitudinal measurement exists for IP-level indicators.
+The 81.0\% never-detected rate (Table~\ref{tab:detection_overview}) quantifies the gap between
+what TLScope identifies through active TLS scanning and what public feeds cover: four out of five
+TLScope-flagged malicious servers never appear in any of the six tracked providers, at any
+granularity, over a one-to-two-month window. This gap has been hypothesised by prior work (e.g.,
+MANTIS \cite{deniz2025mantis} detects 5$\times$ more malicious domains than VirusTotal alone), and
+the measurement here is consistent in direction and, if anything, larger in magnitude --- though
+the two are not directly comparable, since MANTIS measures domains and daily detection rate,
+while this thesis measures IPs never detected across an entire multi-week window.
 
 \section{Provider-Specific Behaviours}
 
-Different providers are expected to exhibit distinct detection lag and lifetime profiles reflecting
-their underlying data sources and update mechanisms:
-\begin{itemize}
-  \item Community-driven feeds (AbuseIPDB) depend on report volume and may lag for IPs targeting
-    non-reporting networks.
-  \item Active-scanning feeds (Censys) should have lower lag for IPs hosting actively reachable
-    C2 infrastructure.
-  \item Phishing feeds (OpenPhish) are domain-centric and their IP coverage depends on DNS
-    resolution quality.
-\end{itemize}
+The per-engine results (Table~\ref{tab:top_engine}) show that no single engine dominates
+consistently across both detection lag and lifetime. \emph{Criminal IP} is the only engine
+appearing among the top three in every wave, but its average lifetime varies by more than
+3.5$\times$ across waves (8.4--32.0 days) and its peak detection percentage trends downward in
+later waves --- evidence against a single fixed detection-lag or lifetime profile per engine, and
+more consistent with behaviour that depends on the specific hosting infrastructure and campaign
+type present in a given wave. The near-total absence of Censys and OpenPhish from the top-engine
+tables across all seven waves is itself notable: despite being tracked in every run, neither
+surfaces frequently enough among the highest-percentage detectors to appear, suggesting their
+practical contribution to catching TLScope-identified IPs in this dataset is small relative to
+VirusTotal's aggregated third-party engines. The chance-baseline comparison in
+\S\ref{sec:agreement_vs_chance} reinforces this picture quantitatively: the observed single-engine
+detection rate exceeds what each engine's own marginal detection rate alone would predict by
+1.47$\times$--2.19$\times$ in every wave, so the low agreement in Table~\ref{tab:agreement} reflects
+engines specialising in largely distinct subsets of the malicious IP population, not merely each
+engine independently detecting few IPs.
 
 \section{Indicator Expiry Mechanisms}
 
@@ -727,6 +1069,61 @@ Indicators expire for fundamentally different reasons across providers:
 \end{enumerate}
 The thesis's temporal tracking distinguishes the first two cases empirically but cannot directly
 identify the third.
+
+\section{Threats to Validity}
+\label{sec:threats_to_validity}
+
+\subsection{Internal Validity}
+
+\textbf{Ground-truth imperfection.} TLScope reports 91\% precision for malicious server detection
+(\S\ref{ch:background}), so up to $\sim$9\% of the 16\,021 tracked IPs could be TLScope false
+positives --- benign servers that no provider should ever flag. Any such IP correctly contributes to
+the 81.0\% never-detected figure for reasons unrelated to feed coverage, meaning that figure is an
+upper bound on the true ecosystem coverage gap, not an unbiased point estimate. Because a benign IP
+could still be flagged by a provider for an unrelated reason (e.g.\ shared hosting with a genuinely
+malicious neighbour), the direction of the resulting bias on the never-detected rate specifically is
+downward (toward overstating the gap), while its effect on detection lag and lifetime is unsigned.
+
+\textbf{Sampling granularity.} The 3-day collection cadence caps the resolution of every lag and
+lifetime measurement ($\Delta = 3$ days, \S\ref{sec:notation}). The 46.3\%
+``zero lag'' figure (\S\ref{ch:results}) is therefore an upper bound on true same-day detection:
+some of those IPs may actually have been detected 1--2 days after TLScope but before the next
+scheduled sample, and would be indistinguishable from a same-cycle detection in this dataset.
+
+\subsection{Construct Validity}
+
+\textbf{IP churn.} An IP address is not a stable proxy for a single threat: hosting providers
+reassign addresses, and a formerly malicious IP can turn benign (or vice versa) within the
+one-to-two-month observation window without any change of classification target. Both TLScope's
+ground-truth snapshot and every provider's periodic classification could be tracking different
+physical infrastructure occupying the same address at different points in time, which this thesis's
+IP-level tracking cannot distinguish from a genuine detection or expiry event.
+
+\textbf{No benign control set.} All 16\,021 tracked IPs are drawn from a single malicious-only
+ground truth; this thesis measures each provider's recall-like coverage of that population but does
+not estimate false-positive rate or precision, since no known-benign IPs are tracked in parallel.
+
+\textbf{Provider-internal drift.} The set of individual antivirus/blocklist engines VirusTotal
+aggregates is decided by VirusTotal, not by this thesis, and can change during the collection
+window --- an engine can be added, removed, or re-licensed, as the identical BitDefender/G-Data
+detections in \S\ref{ch:results} illustrate. Such a change would appear in the data as a shift in
+per-engine coverage with no corresponding shift in the underlying threat.
+
+\subsection{External Validity}
+
+\textbf{Detection-methodology selection bias.} TLScope selects on TLS handshake behaviour. Malicious
+infrastructure that TLScope's fingerprinting approach does not surface (e.g.\ non-TLS abuse, or
+servers that closely mimic benign TLS stacks) is structurally invisible to this study. The measured
+coverage gap therefore characterises ecosystem response specifically to the subset of malicious
+infrastructure that active TLS fingerprinting happens to find --- which may be exactly the subset
+that signature- or report-based feeds (e.g.\ ThreatFox, AbuseIPDB) are least tuned to catch. This
+concern is compounded by the study being IPv4-only, since IPv6 infrastructure is entirely out of
+scope (\S\ref{ch:future_work}).
+
+\textbf{Single vantage point.} All provider queries are issued from one network location using
+standard REST APIs and a single API key per provider. Provider responses could differ by client
+identity, subscription tier, or geographic origin of the query, none of which this thesis observes
+or controls for.
 
 % ============================================================
 \chapter{Future Work}
@@ -754,7 +1151,8 @@ identify the third.
 
 This thesis presents NetScan, a longitudinal study of malicious IP indicator lifetimes across six
 public threat intelligence providers. Using TLScope-classified malicious IP addresses as ground
-truth, each group of $\sim$2\,400 IPs is tracked every three days for one to two months.
+truth, seven groups of 1\,596--2\,728 IPs each (16\,021 IPs in total) were tracked every three days
+for one to two months.
 
 The study is motivated by a fundamental question: given that TLScope has already identified a
 server as malicious, how does the public threat intelligence ecosystem respond? The three research
@@ -762,9 +1160,15 @@ questions --- detection lag, indicator persistence, and inter-provider agreement
 characterise the temporal effectiveness of public feeds relative to a ground truth produced by
 active TLS scanning.
 
-The results are expected to demonstrate significant coverage gaps and non-trivial detection lags,
-contributing to a quantitative understanding of where public feeds succeed and where they fall
-short, and providing a benchmark for future threat intelligence system evaluation.
+The results demonstrate a substantial coverage gap: 81.0\% of TLScope-identified malicious IPs were
+never flagged by any tracked provider. Among the IPs that were eventually detected, 46.3\% were
+flagged with zero lag and 39.5\% only after missing the first collection cycle, and agreement
+between detecting engines is low --- 83.5\% of ever-detected IPs are flagged by exactly one engine,
+with the notable exception of BitDefender and G-Data, whose detections are identical
+(Jaccard~=~1.0) in every single wave. Together these results give a quantitative, longitudinal
+answer to where public threat intelligence feeds succeed and where they fall structurally short
+relative to specialised active TLS scanning, and provide a concrete benchmark --- rather than a
+prediction --- for future threat intelligence system evaluation.
 
 % ============================================================
 %  BACK MATTER
@@ -778,7 +1182,7 @@ short, and providing a benchmark for future threat intelligence system evaluatio
 API keys are stored in a \texttt{.env} file in the project root. Copy \texttt{.env\_ex} and fill
 in the required keys:
 \begin{lstlisting}[language=bash, caption={Example .env configuration}]
-VT=your_virustotal_api_key
+VIRUSTOTAL=your_virustotal_api_key
 ABUSEIPDB=your_abuseipdb_api_key
 CENSYS=your_censys_api_key||your_censys_secret
 THREATFOX=your_threatfox_api_key
@@ -791,16 +1195,31 @@ Cinsscore and OpenPhish require no API keys --- they use publicly accessible lis
 \section{runfetch.py}
 
 \begin{lstlisting}[language=bash]
-python runfetch.py -f <folder> [-w WORKERS] [-q QUEUE_SIZE]
-                   [-sf START_FROM] [-dbg]
+python runfetch.py -f <folder> [-w WORKERS] [-vw VT_WORKERS]
+                   [-q QUEUE_SIZE] [-sf START_FROM] [-dbg]
 \end{lstlisting}
+
+\texttt{-w} sets the number of producer workers (Section~\ref{ch:implementation}); \texttt{-vw}
+sets the number of VirusTotal-polling consumer workers, independently of \texttt{-w}.
 
 \section{runanalysis.py}
 
 \begin{lstlisting}[language=bash]
-python runanalysis.py -f <folder> [-d DAY_DIFF] [-w WORKERS]
-                      [-q QUEUE_SIZE] [-o OUTPUT_DIR]
+python runanalysis.py -f <folder> [-t TOP_ENGINES] [-d DAY_DIFF] [-w WORKERS]
+                      [-q QUEUE_SIZE] [-o OUTPUT_DIR] [--do_group_graphs]
 \end{lstlisting}
+
+\texttt{-t} sets how many of the highest peak-detection engines get per-engine figures and
+summary rows (default 3, used throughout Chapter~\ref{ch:results}). \texttt{--do\_group\_graphs}
+additionally plots a per-IP malicious-vote figure for every group in the run; it is off by default
+since it produces one figure per group rather than one aggregate figure per statistic, and is
+impractical for combined multi-wave runs.
+
+If a \texttt{config.json} file is present directly inside \texttt{<folder>}, any key in it that
+matches a CLI argument name (e.g.\ \texttt{day\_diff}) overrides the corresponding command-line
+value or default for that run; missing keys or a missing file silently fall back to the CLI/default
+value. This allows a group-specific setting (for example, an irregular actual scan cadence) to be
+recorded once alongside the group's data rather than passed by hand on every invocation.
 
 % --- Bibliography ---
 \cleardoublepage
