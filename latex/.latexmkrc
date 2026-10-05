@@ -13,4 +13,11 @@ sub run_makeglossaries {
 
 push @generated_exts, 'glo', 'gls', 'glg';
 push @generated_exts, 'acn', 'acr', 'alg';
-$clean_ext .= ' %R.ist %R.xdy';
+# Side-effect files latexmk does not clean by default:
+#   ist/xdy     - glossaries index style + sort files
+#   nav/snm/vrb - beamer navigation, sidebar outline, fragile-frame verbatim
+#   glsdefs     - glossaries cross-run definition cache
+# synctex.gz is deliberately NOT cleaned: it is the editor<->PDF position map that
+# ctrl-click / reverse-sync depends on, and the VS Code build passes -synctex=1.
+# With these, `latexmk -c` leaves .tex, .pdf, .synctex.gz, figures/ and this file.
+$clean_ext .= ' %R.ist %R.xdy %R.nav %R.snm %R.vrb %R.glsdefs';

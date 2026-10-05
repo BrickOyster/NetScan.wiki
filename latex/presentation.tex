@@ -59,7 +59,7 @@
 \title[Malicious Indicator Lifetime in TI Feeds]{%
   Tracking the Lifetime of Malicious Indicators\\
   in Public Threat Intelligence Feeds}
-\subtitle{Undergraduate Thesis Presentation}
+\subtitle{Diploma Thesis Presentation}
 \author{Dimitris Keramidas}
 \institute{Technical University of Crete\\School of Electrical and Computer Engineering}
 \date{\today}
@@ -162,7 +162,7 @@
         \node[draw, fill=tlsblue!30, rounded corners, text width=2.5cm, align=center, below=0.6cm of scan] (ml)
           {ML\\Classification};
         \node[draw, fill=detgreen!30, rounded corners, text width=2.5cm, align=center, below=0.6cm of ml] (out)
-          {\textasciitilde2,400\\Malicious IPs};
+          {1,596--2,728\\Malicious IPs};
         \draw[->, thick] (scan) -- (ml);
         \draw[->, thick] (ml) -- (out);
       \end{tikzpicture}
@@ -203,9 +203,10 @@
     \column{0.40\textwidth}
       \textbf{Setup}
       \begin{itemize}\setlength\itemsep{0.25em}
-        \item Input: $\sim$2,400 TLScope-classified IPs per wave
+        \item Input: \textbf{1,596--2,728} TLScope-classified IPs per wave (18,428 total)
         \item Frequency: every \textbf{3 days} over 1--2 months
-        \item 6 providers per IP per run
+          {\footnotesize (1 day in wave 1, 2 in wave 5)}
+        \item 6 providers per IP per run {\footnotesize (5 from wave 5 on)}
         \item 32 s wait between VirusTotal calls
         \item Output: timestamped CSV per run
       \end{itemize}
@@ -259,19 +260,24 @@
 \end{frame}
 
 \begin{frame}[fragile]{Wave Group Structure}
-  \begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=none]
-group_wave_N/
-  input.csv               (TLScope output, ~1000 IPs)
-  input/
-    report_2024-01-01.csv (run 1)
-    report_2024-01-04.csv (run 2, 3 days later)
-    ...
-  group_analysis_out_dir/
-    out_logs.txt          (stats + per-provider metrics)
-    all_zero.csv          (IPs never detected)
-    non_zero.csv          (IPs detected by >= 1 provider)
-    figure_*.png          (generated graphs)
+  \begin{lstlisting}[basicstyle=\ttfamily\scriptsize, frame=none]
+group_wave_8/                          (one wave = 2-3 sub-groups)
+  group_u_04_08_26/                    (sub-group, seeded 2026-08-04)
+    tlscope_keramidas_2026-08-04.csv   (TLScope batch: IP,Port,label)
+    tlscope_keramidas_2026-08-04/
+      report_2026-08-04_14_58_17.csv   (cycle 1)
+      report_2026-08-07_06_31_58.csv   (cycle 2, 3 days later)
+      ...
+  group_v_05_08_26/ , group_w_06_08_26/
+  group_analysis_out_dir/              (whole-wave analysis)
+    out_logs.txt        (stats + per-engine metrics)
+    all_zero.csv        (IPs never detected)
+    non_zero.csv        (IPs detected by >= 1 provider)
+    engine_summary.csv  (per-engine lifetime / peak % / count)
+    figure_*.png        (generated graphs)
   \end{lstlisting}
+  {\footnotesize Tracking starts on the TLScope batch date --- which is what makes ``detection
+  lag'' measurable.}
 \end{frame}
 
 % ============================================================
@@ -302,18 +308,17 @@ group_wave_N/
   \end{center}
 \end{frame}
 
-\begin{frame}[shrink=4]{TLScope: The Upstream Work}
+\begin{frame}[shrink=4]{TLScope: the Parent Project}
   \begin{columns}
     \column{0.55\textwidth}
-      \textbf{Theofanous et al., WWW 2024}\\
-      {\small\emph{Fingerprinting the Shadows: Unmasking Malicious Servers with
-      Machine Learning-Powered TLS Analysis}}
+      \textbf{The project this thesis is built on --- not a related paper}\\
+      {\small\emph{Fingerprinting the Shadows...} (Theofanous et al., WWW 2024)}
 
       \smallskip
       \begin{itemize}\setlength\itemsep{2pt}
         \item \textbf{Problem:} 85\%+ of malware uses TLS --- payload inspection fails
         \item \textbf{Method:} Crafted \texttt{ClientHello}s; full ML on response vectors
-        \item \textbf{Output:} $\sim$2,400 malicious IPs per scan batch
+        \item \textbf{Output:} malicious IPs --- \textbf{this thesis's ground truth}
       \end{itemize}
 
       \smallskip
@@ -613,26 +618,27 @@ group_wave_N/
 \begin{frame}{Results: Coverage Gap \& Detection Lag}
   \begin{columns}[T]
     \column{0.5\textwidth}
-      \textbf{7 waves, 16,021 IPs tracked}\\
-      {\small Dec 2025 -- Jul 2026, every 3 days, 1--2 months each}
+      \textbf{8 waves, 18,428 IPs tracked}\\
+      {\small Oct 2025 -- Sep 2026, mostly every 3 days, 1--2 months each}
 
       \vspace{0.6em}
-      \begin{block}{RQ1 --- Coverage gap}
+      \begin{block}{Precondition for all 3 RQs --- coverage gap}
         \centering
-        {\Huge\bfseries\color{expred} 81.0\%}\\[0.2em]
-        {\small never flagged by \emph{any} of 6 providers\\(12,980 / 16,021 IPs)}
+        {\Huge\bfseries\color{expred} 81.2\%}\\[0.2em]
+        {\small never flagged by \emph{any} of 6 providers\\(14,967 / 18,428 IPs)}
       \end{block}
-      {\footnotesize Consistent across waves: 73.1\%--87.1\%, no trend over time.}
+      {\footnotesize Ranges 73.1\%--87.1\% by wave, and \textbf{trends upward over time}
+      ($r=0.704$, $p=0.051$ --- short of significance) --- see next slide.}
 
     \column{0.5\textwidth}
       \begin{block}{RQ1 --- Detection lag}
-        Of the 3,041 IPs ever detected:
+        Of the 3,461 IPs ever detected:
         \begin{itemize}\setlength\itemsep{2pt}
-          \item \textbf{46.3\%} flagged with zero lag
-          \item \textbf{39.5\%} flagged only after missing the first cycle
+          \item \textbf{44.0\%} flagged with zero lag
+          \item \textbf{40.7\%} flagged only after missing the first cycle
         \end{itemize}
       \end{block}
-      {\footnotesize Immediate-detection rate varies 29.2\%--70.4\% by wave --- no fixed
+      {\footnotesize Immediate-detection rate varies 27.6\%--70.4\% by wave --- no fixed
       system-wide latency.}
   \end{columns}
 \end{frame}
@@ -646,10 +652,10 @@ group_wave_N/
         \toprule
         \textbf{Engines agree} & \textbf{IPs} & \textbf{\%} \\
         \midrule
-        Exactly 1 & 2,539 & 83.5\% \\
-        Exactly 2 & 302   & 9.9\%  \\
-        Exactly 3 & 92    & 3.0\%  \\
-        4 or more & 108   & 3.6\%  \\
+        Exactly 1 & 2,903 & 83.9\% \\
+        Exactly 2 & 338   & 9.8\%  \\
+        Exactly 3 & 99    & 2.9\%  \\
+        4 or more & 121   & 3.5\%  \\
         \bottomrule
       \end{tabular}
 
@@ -661,25 +667,59 @@ group_wave_N/
 
     \column{0.48\textwidth}
       \textbf{RQ2 --- Indicator lifetime}\\
-      {\small \emph{Criminal IP}: only engine in the top-3 in all 7 waves}
+      {\small Only 2 engines are in the top-5 of \emph{all} 8 waves --- and they are opposites:}
       \begin{itemize}\setlength\itemsep{2pt}
-        \item Avg.\ lifetime: \textbf{8.4--32.0 days} (3.5$\times$ spread)
-        \item Peak detection \% trends \textbf{downward} in later waves
+        \item \emph{Criminal IP} --- \textbf{broad}: peaks at 17.9\% of a wave, but holds flags
+          only \textbf{8.1--32.0 days} ($\sim$4$\times$ spread), and decaying
+        \item \emph{alphaMountain.ai} --- \textbf{persistent}: never above 3.0\%, but holds flags
+          \textbf{20--37 days} every wave
       \end{itemize}
       \vspace{0.4em}
-      {\small No single engine dominates both lifetime \emph{and} peak detection
-      consistently --- behaviour tracks the wave's infrastructure, not a fixed
-      per-engine profile.}
+      {\small Breadth and persistence \textbf{trade off} --- no engine has both.}
   \end{columns}
 \end{frame}
 
+\begin{frame}{Results: Provider-Level Coverage}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \textbf{The 5 non-VirusTotal providers, standalone}
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Provider} & \textbf{Ever-det.} & \textbf{\%} \\
+        \midrule
+        AbuseIPDB & 180 & 0.98\% \\
+        ThreatFox & 259 & 1.40\% \\
+        Censys\textsuperscript{*} & 16  & 0.16\% \\
+        OpenPhish & 2   & 0.01\% \\
+        Cinsscore & 0   & 0.00\% \\
+        \bottomrule
+      \end{tabular}\\[0.3em]
+      {\tiny\textsuperscript{*}waves 1--4 only (\S below)}
+
+    \column{0.42\textwidth}
+      \begin{alertblock}{Cinsscore: zero, ever}
+        \small 0 of 18,428 IPs, across all 8 waves.
+      \end{alertblock}
+      \begin{block}{Censys: disabled, not just quiet}
+        \small Commented out of \texttt{runfetch.py} after wave 4 --- discovered by
+        auditing the schema, not by design.
+      \end{block}
+  \end{columns}
+  \vspace{0.5em}
+  {\footnotesize VirusTotal's aggregated third-party engines account for \textbf{86.8\%} of all
+  3,461 detections --- the other five providers combined for the remaining 13.2\%.}
+\end{frame}
+
 \begin{frame}{Limitations}
-  \begin{itemize}\setlength\itemsep{5pt}
+  \begin{itemize}\setlength\itemsep{4pt}
     \item \textbf{Ground truth is imperfect:} TLScope precision $\approx$91\% $\Rightarrow$ up to
-      $\sim$9\% of tracked IPs could be false positives, inflating the 81.0\% gap --- an
+      $\sim$9\% of tracked IPs could be false positives, inflating the 81.2\% gap --- an
       \emph{upper bound}, not an unbiased estimate.
-    \item \textbf{3-day sampling grain:} lag/lifetime below one cycle is indistinguishable from
-      zero; the 46.3\% ``zero lag'' figure is itself an upper bound on true same-day detection.
+    \item \textbf{Sampling grain varies:} 3-day cadence for 6 of 8 waves, but 1-day (wave 1) and
+      2-day (wave 5) --- the 44.0\% ``zero lag'' figure mixes two time resolutions.
+    \item \textbf{Provider coverage varies:} Censys was disabled in the collection tool after
+      wave 4 and never restored --- waves 5--8 (8,573 IPs) were monitored by 5 providers, not 6.
     \item \textbf{Selection bias:} TLScope detects on TLS handshake behaviour --- the measured gap
       reflects ecosystem coverage of \emph{that} threat surface, not of malicious infrastructure
       in general.
@@ -694,8 +734,8 @@ group_wave_N/
 
 \begin{frame}{Conclusion}
   \begin{itemize}
-    \item \textbf{Ground truth:} TLScope-classified malicious IPs (16,021 across 7 waves)
-    \item \textbf{Tracking:} 6 providers, every 3 days, 1--2 months
+    \item \textbf{Ground truth:} TLScope-classified malicious IPs (18,428 across 8 waves)
+    \item \textbf{Tracking:} 6 providers by design (5 for waves 5--8, \S Limitations), 1--2 months
     \item \textbf{Metrics:} Detection lag, indicator lifetime, inter-provider agreement
     \item \textbf{Contribution:} First systematic longitudinal measurement of IP indicator
       lifetimes across six public TI feeds using active-scanning ground truth
@@ -703,23 +743,34 @@ group_wave_N/
 
   \vspace{0.8em}
   \begin{block}{The big picture}
-    \textbf{81.0\%} of TLScope-flagged IPs never surface in any of six public feeds; among
-    the rest, agreement between detecting engines is low (83.5\% flagged by only one).\\
-    TLScope provides early detection days to weeks before public feeds catch up ---
-    this thesis \textbf{quantifies that gap} with real longitudinal measurement, not a
+    \textbf{81.2\%} of TLScope-flagged IPs never surface in any of six public feeds --- and
+    this rate \textbf{trends upward}, showing no sign of improving ($p=0.051$).
+    Among detected IPs, agreement between engines is low (83.9\% flagged by only one), and
+    of the five non-VirusTotal providers, one (Cinsscore) caught \textbf{zero} IPs in the
+    entire study.\\
+    This thesis \textbf{quantifies that gap} with real longitudinal measurement, not a
     prediction.
   \end{block}
 \end{frame}
 
-\begin{frame}{Future Work}
+\begin{frame}[shrink=7.5]{Future Work}
   \begin{description}
+    \item[Restore/replace Censys] Re-enable Censys or add a comparable active-scanning feed to
+      remove the wave 5--8 provider-coverage gap.
+    \item[Provider health monitoring] Alert when a configured provider silently stops returning
+      results, rather than discovering it via a post-hoc schema audit.
+    \item[Harmonised cadence] Standardise all future waves on one collection interval (waves 1
+      and 5 currently differ) for directly comparable lag figures.
     \item[IPv6 extension] Track TLScope-equivalent IPv6 malicious indicators; feeds expected to
       lag even further (cf.\ 6Sense).
     \item[More providers] Add Shodan, IPinfo, AlienVault OTX for broader ecosystem coverage.
-    \item[Predictive modelling] Use MANTIS-style infrastructure graphs to predict \emph{when} a
-      provider will detect a given IP.
-    \item[Confidence scoring] Apply RAPIER-style density analysis to distinguish high-confidence
-      from noisy single-provider detections.
+    \item[Infrastructure feature fusion] MANTIS-style graphs to predict \emph{when} a provider
+      detects an IP; BEAM-style AS/routing-role features and CalcuLatency-style latency clustering
+      to test whether provider specialisation (\S7.5.1) tracks hosting infrastructure --- discussed
+      in Related Work but never tested here.
+    \item[Confidence scoring] RAPIER-style density analysis for high- vs.\ low-confidence flags;
+      Density-Boosts-style sparsity measurement to directly test the ``sparse feature region''
+      explanation this thesis currently only proposes for the 81.2\% coverage gap.
     \item[DNS quality control] Cross-validate OpenPhish IP resolution across multiple resolvers to
       detect stale glue effects (cf.\ DNS Glue paper).
   \end{description}

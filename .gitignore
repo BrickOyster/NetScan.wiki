@@ -11,7 +11,6 @@ latex/*.lot
 latex/*.nav
 latex/*.out
 latex/*.snm
-latex/*.synctex.gz
 latex/*.toc
 latex/*.vrb
 latex/*.xbv
@@ -24,6 +23,8 @@ latex/*.ist
 latex/*.glo
 latex/*.gls
 latex/*.glg
+latex/*.glsdefs
+latex/*.synctex.gz
 latex/*.acn
 latex/*.acr
 latex/*.alg

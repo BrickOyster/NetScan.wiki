@@ -1,19 +1,42 @@
 # Related Papers — Summary
 
-Compiled from [Related-Work.md](../Related-Work.md). For each paper: purpose, dataset (size/split/origin), what they do with the data, how they do it, the resulting outcome, and how the paper relates to TLScope.
+Compiled from [Related-Work.md](../Related-Work.md). TLScope, the parent project this thesis
+builds on, is introduced first on its own terms below. Every other entry is a related paper,
+summarized by: purpose, dataset (size/split/origin), what they do with the data, how they do it,
+the resulting outcome, and how the paper relates to TLScope.
 
-Entries are grouped by their **relation to TLScope** (see legend at the bottom), in this order: ⚓ Anchor · 🎯 Same target, different way · 🔧 Different target, same way · 🧬 Same ML problem, different domain · 🧩 Complementary signal · ➖ Minimal overlap.
+Related-paper entries are grouped by their **relation to TLScope** (see legend at the bottom), in
+this order: 🎯 Same target, different way · 🔧 Different target, same way · 🧬 Same ML problem,
+different domain · 🧩 Complementary signal · ➖ Minimal overlap.
 
-## ⚓ Anchor
+## Parent Project
 
-1. **[Fingerprinting the Shadows: Unmasking Malicious Servers with ML-Powered TLS Analysis (TLScope)](https://dl.acm.org/doi/10.1145/3589334.3645719)** — WWW 2024 *(paywalled — not mirrored)*
-   - **Purpose:** Detect malicious servers and identify botnet families from TLS metadata alone, without decrypting traffic, since >85% of malware (2022) uses encrypted channels.
-   - **Dataset size (split):** ~2,400 malicious IPs produced as output (no fixed train/test split reported in the survey); training data drawn from internet-wide active scans.
-   - **Dataset origin:** Internet-wide active TLS scanning by the authors (self-collected, not a public dataset).
-   - **What they do:** Send exhaustive, adversarially crafted ClientHello probes to internet servers and record the full per-probe response vector (extends JARM-style fingerprinting beyond a single hash).
-   - **How they do it:** ML pipeline classifies servers as malicious/benign and identifies botnet family from cipher/extension negotiation behavior, certificate metadata, and adversarial-probe behavior.
-   - **Outcome:** 91% precision / 95% recall on binary malicious-server detection; 99%/99% on botnet-family multi-class ID. Produces ~2,400 malicious IPs used as ground truth for the NetScan thesis.
-   - **Relation to TLScope:** ⚓ **Anchor** — this is TLScope itself; every other entry is scored relative to it.
+**[TLScope — "Fingerprinting the Shadows: Unmasking Malicious Servers with ML-Powered TLS Analysis"](https://dl.acm.org/doi/10.1145/3589334.3645719)** *(WWW 2024; paywalled — not mirrored)*
+
+TLScope is not a related paper being surveyed alongside the others below — it is the **parent
+project** this thesis is built directly on top of, and every other entry in this document is
+scored relative to it. TLScope is an active-scanning system: it initiates TLS handshakes with
+internet-wide servers, sends exhaustively crafted, adversarially-varied `ClientHello` probes
+(extending JARM-style fingerprinting from a single hash to a full per-probe feature vector), and
+applies an ML pipeline to the resulting cipher/extension negotiation behavior, certificate
+metadata, and adversarial-probe response patterns. It classifies servers as malicious/benign at
+91% precision / 95% recall, and identifies botnet family at 99%/99%, without ever decrypting
+payload content — necessary once >85% of malware (2022) moved to encrypted channels.
+
+TLScope's output — groups of ~1,600–2,700 IP addresses per batch classified as malicious — is the
+**ground truth this thesis tracks**, not a comparison point. The two projects answer different
+halves of the same question:
+
+| Question | Answered by |
+| --- | --- |
+| Is this server's TLS behavior indicative of malicious hosting? | TLScope |
+| What botnet family does this server belong to? | TLScope |
+| How quickly do public feeds detect what TLScope already found? | NetScan (this thesis) |
+| How long do providers keep an indicator flagged once detected? | NetScan (this thesis) |
+| Do providers agree on the same IPs, or cover distinct subsets? | NetScan (this thesis) |
+
+Every entry below is a related paper, assessed only by its relation to TLScope (legend at the
+bottom) — none of them stand in TLScope's place as ground truth.
 
 ## 🎯 Same target, different way
 
@@ -135,15 +158,15 @@ Entries are grouped by their **relation to TLScope** (see legend at the bottom),
 
 ## Relation-to-TLScope legend
 
-- **⚓ Anchor** — TLScope itself, the reference point every other entry is scored against. *(TLScope)*
-- **🎯 Same target, different way** — same end-goal (flag malicious internet infrastructure, ideally before public blacklists), but via a fundamentally different signal than active TLS fingerprinting (passive DNS behavior, infrastructure-reuse graphs, encrypted-traffic statistics). *(RAPIER, MANTIS, NOTOS, EXPOSURE)*
-- **🔧 Different target, same way** — same method (internet-wide active scanning) pointed at a different object than TLS-based malicious-server classification. *(6Sense)*
-- **🧬 Same ML problem, different domain** — same underlying ML challenge TLScope's classifier faces (sparsity/evasion, concept drift), solved on a non-TLS feature domain (static PE features, malware CFGs); the technique is portable, not directly reusable. *(Density Boosts Everything, Revisiting Concept Drift)*
-- **🧩 Complementary signal** — different target and different method, but produces a side-channel or contextual signal that could be fused into TLScope's classifier or used as a data-quality check. *(BEAM, CalcuLatency, Stale DNS Glue Records)*
-- **➖ Minimal overlap** — different target and different method; no meaningful methodological or data overlap with TLScope. *(ResolverFuzz, Atropos)*
+- **🎯 Same target, different way** — same end-goal (flag malicious internet infrastructure, ideally before public blacklists), but via a fundamentally different signal than active TLS fingerprinting (passive DNS behavior, infrastructure-reuse graphs, encrypted-traffic statistics). *(RAPIER, NOTOS, EXPOSURE; MANTIS → Future Work: automated provider profiling)*
+- **🔧 Different target, same way** — same method (internet-wide active scanning) pointed at a different object than TLS-based malicious-server classification. *(6Sense → Future Work: IPv6 extension)*
+- **🧬 Same ML problem, different domain** — same underlying ML challenge TLScope's classifier faces (sparsity/evasion, concept drift), solved on a non-TLS feature domain (static PE features, malware CFGs); the technique is portable, not directly reusable. *(Density Boosts Everything → Future Work: density-aware validation of the coverage gap; Revisiting Concept Drift → Future Work: indicator quality scoring)*
+- **🧩 Complementary signal** — different target and different method, but produces a side-channel or contextual signal that could be fused into TLScope's classifier or used as a data-quality check. *(BEAM → Future Work: AS-level feature fusion; CalcuLatency → Future Work: latency-based infrastructure clustering; Stale DNS Glue Records → Future Work: DNS quality control)*
+- **➖ Minimal overlap** — different target and different method; no meaningful methodological or data overlap with TLScope. *(ResolverFuzz, Atropos — neither maps to a Future Work item)*
 
 ## Notes on scope and lineage
 
-- **TLScope** is the primary upstream project: its ~2,400 TLScope-identified malicious IPs are the ground truth the NetScan thesis tracks daily across six public threat-intel feeds (VirusTotal, Censys, AbuseIPDB, ThreatFox, Cinsscore, OpenPhish).
+- **TLScope** is the parent project (see above), not a peer entry in this survey: its ~1,600–2,700-IP-per-batch classified output (18,428 IPs across the eight waves collected so far) is the ground truth the NetScan thesis tracks, mostly every 3 days, across six public threat-intel feeds (VirusTotal, Censys, AbuseIPDB, ThreatFox, Cinsscore, OpenPhish) — see the thesis's own Methodology chapter for the per-wave cadence and provider-availability caveats (Censys was disabled after wave 4).
 - **Atropos** is explicitly flagged in the source survey as out of scope for both TLScope and the NetScan thesis (application-layer code-vulnerability fuzzing vs. IP/domain infrastructure threat intelligence) and is included here only for completeness.
+- The **→ Future Work** tags above trace each still-actionable paper to the thesis's `Future Work` chapter; a paper's absence from a tag (RAPIER, NOTOS, EXPOSURE, ResolverFuzz, Atropos) means it informs the thesis's *interpretation* of its results (Related Work / Discussion) without itself motivating a distinct next step.
 - Full authorship, venue citations, BibTeX, limitations, and discussion questions for each paper are preserved in [Related-Work.md](../Related-Work.md).
